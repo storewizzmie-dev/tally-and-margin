@@ -1,9 +1,10 @@
 # Rombak total seluruh aplikasi Stok Opname
 
-Sudah disepakati: semua halaman dan semua pop-up dirombak total dengan gaya baru yang sama.
+Sudah disepakati:
+- Semua halaman dan semua pop-up dirombak total dengan gaya baru yang sama.
+- Warna tetap Midnight Ember (gelap, aksen oranye).
 
 Belum dijawab (rencana ini memakai pilihan yang disarankan sampai Anda menjawab):
-- Warna: tetap Midnight Ember (gelap, aksen oranye)
 - Perangkat utama: HP lebih dulu
 - Fitur detail lama: semua dipertahankan
 - Contoh file Excel: belum ada; pengecekan dengan data asli menunggu file
