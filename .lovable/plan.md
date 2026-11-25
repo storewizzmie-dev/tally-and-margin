@@ -3,9 +3,9 @@
 Sudah disepakati:
 - Semua halaman dan semua pop-up dirombak total dengan gaya baru yang sama.
 - Warna tetap Midnight Ember (gelap, aksen oranye).
+- Dirancang untuk HP lebih dulu: susunan ringkas di layar kecil, lalu diperlebar untuk komputer.
 
 Belum dijawab (rencana ini memakai pilihan yang disarankan sampai Anda menjawab):
-- Perangkat utama: HP lebih dulu
 - Fitur detail lama: semua dipertahankan
 - Contoh file Excel: belum ada; pengecekan dengan data asli menunggu file
 
