@@ -2086,325 +2086,94 @@ export default function App() {
                       : Math.abs(summary.totalPos)) || 1;
 
                   return (
-                    <div className="surface-3d rounded-3xl p-3.5 sm:p-5 space-y-4 border border-[#F8C8B6] dark:border-[#3E3731]">
-                      {/* ROW 0: EXECUTIVE HEADER BANNER (Crown Left · Centered Spaced Title · Period & Controls Right) */}
-                      <section className="rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
-                        {/* Left: Crown Emblem + Branch Badge */}
-                        <div className="flex items-center justify-between lg:justify-start gap-3">
-                          <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FEE7DE] dark:bg-amber-400/15 border border-[#FEBFA8] dark:border-amber-400/35 flex items-center justify-center text-[#BE490C] dark:text-[#ACE25B] shrink-0 shadow-xs">
-                              <Crown className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
-                            </div>
-                            <div className="lg:hidden">
-                              <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#BE490C] dark:text-[#ACE25B]">
-                                RINGKASAN EKSEKUTIF STOK
-                              </div>
-                              <div className="text-[11px] font-semibold text-[#814730] dark:text-[#BEB6AC]">
-                                {summary.locationName ||
-                                  summary.branchName ||
-                                  'Pantau Stok Opname'}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="lg:hidden">
-                            <InfoButton
-                              guideKey="overview"
-                              onOpen={setActiveInfoKey}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Center: All-Caps Wide-Tracking Title */}
-                        <div className="hidden lg:flex flex-col items-center text-center">
-                          <div className="flex items-center gap-2">
-                            <h1 className="text-lg xl:text-2xl font-extrabold uppercase tracking-[0.22em] text-[#BE490C] dark:text-[#ACE25B]">
-                              RINGKASAN EKSEKUTIF STOK OPNAME
-                            </h1>
-                            <InfoButton
-                              guideKey="overview"
-                              onOpen={setActiveInfoKey}
-                            />
-                          </div>
-                          <p className="text-[11px] text-[#924D32] dark:text-[#BEB6AC] mt-0.5 tracking-wide">
-                            {summary.locationName || summary.branchName
-                              ? `${summary.locationName || summary.branchName} · `
-                              : ''}
-                            Perbandingan Hitungan Gudang vs Sistem ESB (
-                            {summary.totalRowsCount.toLocaleString('id-ID')} baris)
-                          </p>
-                        </div>
-
-                        {/* Right: Period Title, Monthly Summary Subtitle & Scope Pill Toggle */}
-                        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3">
-                          <div className="text-left lg:text-right">
-                            <div className="text-sm sm:text-base font-extrabold text-[#451300] dark:text-white leading-tight">
-                              {viewScope === 'month'
-                                ? formatMonthId(activeMonth)
-                                : viewScope === 'range'
-                                ? formatDateRangeLabel(
-                                    summary.rangeStart,
-                                    summary.rangeEnd
-                                  )
-                                : formatDateId(activeDay)}
-                            </div>
-                            <div className="text-[11px] font-medium text-[#924D32] dark:text-[#BEB6AC]">
-                              {viewScope === 'day'
-                                ? 'Ringkasan 1 Hari'
-                                : `${summary.activeDates.length} Hari Tersimpan`}
-                            </div>
-                          </div>
-
-                          <div className="flex flex-col items-end gap-1.5">
-                            <div className="inline-flex items-center rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-[#FBF6F1] dark:bg-[#17120E] p-0.5">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setViewScope('range');
-                                  setIsRangePickerOpen(true);
-                                }}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all min-h-[32px] whitespace-nowrap cursor-pointer ${
-                                  viewScope === 'range'
-                                    ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#451300] dark:text-slate-300 hover:text-[#BE490C] dark:hover:text-white'
-                                }`}
-                              >
-                                <CalendarRange className="w-3.5 h-3.5 shrink-0" />
-                                <span>Rentang Tanggal</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setViewScope('day');
-                                  setIsRangePickerOpen(false);
-                                }}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all min-h-[32px] whitespace-nowrap cursor-pointer ${
-                                  viewScope === 'day'
-                                    ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#451300] dark:text-slate-300 hover:text-[#BE490C] dark:hover:text-white'
-                                }`}
-                              >
-                                <CalendarDays className="w-3.5 h-3.5 shrink-0" />
-                                <span>Cek 1 Hari</span>
-                              </button>
-                            </div>
-
-                            {viewScope === 'day' && (
-                              <div className="flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  aria-label="Tanggal sebelumnya"
-                                  disabled={activeDayIndex <= 0}
-                                  onClick={() => {
-                                    if (activeDayIndex > 0) {
-                                      setSelectedDay(
-                                        activeMonthDates[activeDayIndex - 1]
-                                      );
-                                    }
-                                  }}
-                                  className="p-1.5 rounded-full bg-white dark:bg-[#241D18] border border-[#F8C8B6] dark:border-[#37302A] text-[#451300] dark:text-slate-200 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                                >
-                                  <ChevronLeft className="w-3.5 h-3.5" />
-                                </button>
-                                <select
-                                  aria-label="Pilih tanggal"
-                                  value={activeDay}
-                                  onChange={(e) =>
-                                    setSelectedDay(e.target.value)
-                                  }
-                                  className="px-2.5 py-1 text-xs font-bold rounded-full border border-[#F8C8B6] dark:border-[#37302A] bg-white dark:bg-[#241D18] text-[#451300] dark:text-slate-200 cursor-pointer"
-                                >
-                                  {activeMonthDates
-                                    .slice()
-                                    .reverse()
-                                    .map((d) => (
-                                      <option key={d} value={d}>
-                                        {formatDateId(d)}
-                                      </option>
+                    <div className="space-y-4">
+                      {/* V2 BERANDA HERO */}
+                      {(() => {
+                        const acc = summary.totalRowsCount ? Math.round((summary.totalPasRowsCount / summary.totalRowsCount) * 100) : 0;
+                        const lastPnl = pnlReportList[pnlReportList.length - 1];
+                        const worst = worstDay;
+                        const topItem = summary.topDeficits[0];
+                        const sign = (v: number) => (v < -0.5 ? '−' : v > 0.5 ? '+' : '');
+                        return (
+                          <>
+                            <section className="v2-hero">
+                              <div className="v2-hero-glow" />
+                              <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                                <div className="min-w-0">
+                                  <div className="v2-eyebrow">
+                                    Ringkasan Outlet · {summary.branchName || 'Wizzmie'}
+                                    <InfoButton guideKey="overview" onOpen={setActiveInfoKey} />
+                                  </div>
+                                  <div className={`v2-hero-num ${summary.netTotal < -0.5 ? 'v2-t-neg' : 'v2-t-pos'}`}>
+                                    {sign(summary.netTotal)}{formatCompactRupiah(Math.abs(summary.netTotal))}
+                                  </div>
+                                  <p className="v2-hero-sub">
+                                    Selisih stok bersih ·{' '}
+                                    {viewScope === 'day' ? formatDateId(activeDay) : formatDateRangeFullLabel(activeRange.start, activeRange.end)}
+                                  </p>
+                                </div>
+                                <div className="v2-controls">
+                                  <div className="v2-seg">
+                                    {(['range', 'day'] as ViewScope[]).map((sc) => (
+                                      <button key={sc} type="button" className={viewScope === sc ? 'is-on' : ''} onClick={() => { setViewScope(sc); if (sc === 'day') setIsRangePickerOpen(false); }}>
+                                        {sc === 'range' ? 'Rentang' : '1 Hari'}
+                                      </button>
                                     ))}
-                                </select>
-                                <button
-                                  type="button"
-                                  aria-label="Tanggal berikutnya"
-                                  disabled={
-                                    activeDayIndex < 0 ||
-                                    activeDayIndex >=
-                                      activeMonthDates.length - 1
-                                  }
-                                  onClick={() => {
-                                    if (
-                                      activeDayIndex >= 0 &&
-                                      activeDayIndex <
-                                        activeMonthDates.length - 1
-                                    ) {
-                                      setSelectedDay(
-                                        activeMonthDates[activeDayIndex + 1]
-                                      );
-                                    }
-                                  }}
-                                  className="p-1.5 rounded-full bg-white dark:bg-[#241D18] border border-[#F8C8B6] dark:border-[#37302A] text-[#451300] dark:text-slate-200 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                                >
-                                  <ChevronRight className="w-3.5 h-3.5" />
-                                </button>
+                                  </div>
+                                  <button type="button" className="v2-ghost" onClick={() => setIsRangePickerOpen(true)}>
+                                    <CalendarRange className="w-4 h-4" /> Ubah Tanggal
+                                  </button>
+                                </div>
                               </div>
-                            )}
-                          </div>
-                        </div>
-                      </section>
+                            </section>
 
-                      {viewScope === 'range' &&
-                        summary.activeDates.length === 0 && (
-                          <div className="rounded-2xl p-4 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div className="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
-                              Belum ada data file Excel pada rentang{' '}
-                              <strong>
-                                {formatDateRangeLabel(
-                                  summary.rangeStart,
-                                  summary.rangeEnd
-                                )}
-                              </strong>
-                              . Pilih tanggal yang bertanda titik hijau di
-                              kalender.
+                            <div className="v2-kpis">
+                              <button type="button" className="v2-kpi v2-neg text-left" onClick={() => setBerandaModal('neg')}>
+                                <div className="v2-kpi-icon"><TrendingDown /></div>
+                                <div className="v2-kpi-label">Kekurangan Stok</div>
+                                <div className="v2-kpi-value">−{formatCompactRupiah(Math.abs(summary.totalNeg))}</div>
+                                <div className="v2-kpi-sub">{summary.negProductCount} barang · ketuk detail</div>
+                              </button>
+                              <button type="button" className="v2-kpi v2-pos text-left" onClick={() => setBerandaModal('pos')}>
+                                <div className="v2-kpi-icon"><TrendingUp /></div>
+                                <div className="v2-kpi-label">Kelebihan Stok</div>
+                                <div className="v2-kpi-value">+{formatCompactRupiah(summary.totalPos)}</div>
+                                <div className="v2-kpi-sub">{summary.posProductCount} barang · ketuk detail</div>
+                              </button>
+                              <button type="button" className="v2-kpi v2-ok text-left" onClick={() => setBerandaModal('net')}>
+                                <div className="v2-kpi-icon"><Scale /></div>
+                                <div className="v2-kpi-label">Hasil Gabungan</div>
+                                <div className="v2-kpi-value">{sign(summary.netTotal)}{formatCompactRupiah(Math.abs(summary.netTotal))}</div>
+                                <div className="v2-kpi-sub">minus + lebih · ketuk detail</div>
+                              </button>
+                              <button type="button" className="v2-kpi v2-acc text-left" onClick={() => { setActiveKeperluanPageId(null); setActiveTab('barang'); }}>
+                                <div className="v2-kpi-icon"><Check /></div>
+                                <div className="v2-kpi-label">Akurasi Stok Pas</div>
+                                <div className="v2-kpi-value">{acc}%</div>
+                                <div className="v2-kpi-sub">{summary.pasProductCount} barang pas · buka Cek Barang</div>
+                              </button>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => setIsRangePickerOpen(true)}
-                              className="btn-3d-primary px-4 py-2 text-xs font-bold rounded-xl shrink-0 self-start sm:self-auto cursor-pointer"
-                            >
-                              Ubah Rentang Tanggal
-                            </button>
-                          </div>
-                        )}
 
-                      {/* ROW 1: 4 KARTU UTAMA (Urutan: 1. Kekurangan Stok · 2. Kelebihan Stok · 3. Hasil Gabungan · 4. Akurasi Stok Pas) */}
-                      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                        {/* Card 1: KEKURANGAN STOK */}
-                        <MotionCardButton
-                          type="button"
-                          delay={0.02}
-                          onClick={() => setBerandaModal('neg')}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-rose-400 dark:hover:border-rose-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
-                        >
-                          <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
-                              KEKURANGAN STOK
+                            <div className="v2-attn">
+                              <button type="button" className="v2-attn-card" onClick={() => { if (worst) { setSelectedDay(worst.date); setViewScope('day'); setActiveTab('harian'); } }}>
+                                <span className="v2-attn-tag v2-t-neg">Hari terburuk</span>
+                                <b>{worst ? formatDateId(worst.date) : '—'}</b>
+                                <small>{worst ? `−${formatCompactRupiah(Math.abs(worst.negVal))} kekurangan` : 'Belum ada data'}</small>
+                              </button>
+                              <button type="button" className="v2-attn-card" onClick={() => { if (topItem) { setSelectedProduct(topItem.name); setActiveTab('barang'); } }}>
+                                <span className="v2-attn-tag v2-t-neg">Minus terbesar</span>
+                                <b className="truncate">{topItem ? topItem.name : 'Tidak ada'}</b>
+                                <small>{topItem ? `−${formatCompactRupiah(Math.abs(topItem.netVal))} · ${topItem.negDays} hari` : 'Semua aman'}</small>
+                              </button>
+                              <button type="button" className="v2-attn-card" onClick={() => setActiveTab(lastPnl ? 'labarugi' : 'pengaturan')}>
+                                <span className="v2-attn-tag" style={{ color: 'var(--ember)' }}>Laba bersih</span>
+                                <b>{lastPnl ? `${lastPnl.netProfit < 0 ? '−' : ''}${formatCompactRupiah(Math.abs(lastPnl.netProfit))}` : 'Belum upload'}</b>
+                                <small>{lastPnl ? formatPnlPeriodRange(lastPnl) : 'Upload laporan Laba Rugi'}</small>
+                              </button>
                             </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
-                              - {formatRupiah(summary.totalNeg)}
-                            </div>
-                            <div className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1">
-                              <span>
-                                {summary.negProductCount} barang kurang
-                              </span>
-                              <ChevronRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-rose-600 dark:text-[#ACE25B] shrink-0">
-                            <TrendingDown className="w-6 h-6 stroke-[1.8]" />
-                          </div>
-                        </MotionCardButton>
-
-                        {/* Card 2: KELEBIHAN STOK */}
-                        <MotionCardButton
-                          type="button"
-                          delay={0.04}
-                          onClick={() => setBerandaModal('pos')}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-emerald-400 dark:hover:border-emerald-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
-                        >
-                          <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
-                              KELEBIHAN STOK
-                            </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
-                              + {formatRupiah(summary.totalPos)}
-                            </div>
-                            <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                              <span>
-                                +{summary.posProductCount} barang lebih
-                              </span>
-                              <ChevronRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-emerald-600 dark:text-[#ACE25B] shrink-0">
-                            <TrendingUp className="w-6 h-6 stroke-[1.8]" />
-                          </div>
-                        </MotionCardButton>
-
-                        {/* Card 3: HASIL GABUNGAN */}
-                        <MotionCardButton
-                          type="button"
-                          delay={0.06}
-                          onClick={() => setBerandaModal('net')}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-[#D65106] dark:hover:border-amber-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
-                        >
-                          <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
-                              HASIL GABUNGAN
-                            </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
-                              {summary.netTotal < -0.5
-                                ? `- ${formatRupiah(summary.netTotal)}`
-                                : summary.netTotal > 0.5
-                                ? `+ ${formatRupiah(summary.netTotal)}`
-                                : 'Pas Rp 0'}
-                            </div>
-                            <div
-                              className={`text-xs font-bold flex items-center gap-1 ${
-                                summary.netTotal < -0.5
-                                  ? 'text-rose-600 dark:text-rose-400'
-                                  : 'text-emerald-600 dark:text-emerald-400'
-                              }`}
-                            >
-                              <span>
-                                {summary.netTotal < -0.5
-                                  ? 'Selisih Kurang'
-                                  : summary.netTotal > 0.5
-                                  ? 'Selisih Lebih'
-                                  : 'Seimbang'}
-                              </span>
-                              <ChevronRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-[#BE490C] dark:text-[#ACE25B] shrink-0">
-                            <Scale className="w-6 h-6 stroke-[1.8]" />
-                          </div>
-                        </MotionCardButton>
-
-                        {/* Card 4: AKURASI STOK PAS */}
-                        <MotionCardButton
-                          type="button"
-                          delay={0.08}
-                          onClick={() => {
-                            setProductFilter('pas');
-                            setActiveTab('barang');
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                          }}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-[#D65106] dark:hover:border-amber-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
-                        >
-                          <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
-                              AKURASI STOK PAS
-                            </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
-                              {accuracyPct}%
-                            </div>
-                            <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                              <span>
-                                {summary.pasProductCount} dari{' '}
-                                {totalUniqueProducts} barang pas
-                              </span>
-                              <ChevronRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 transition-transform" />
-                            </div>
-                          </div>
-
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-[#BE490C] dark:text-[#ACE25B] shrink-0">
-                            <ClipboardCheck className="w-6 h-6 stroke-[1.8]" />
-                          </div>
-                        </MotionCardButton>
-                      </section>
+                          </>
+                        );
+                      })()}
 
                       {/* ROW 2: KURANG VS LEBIH HARIAN (7 cols, Jelas & Mudah Dipahami) + RINCIAN PER KEPERLUAN (5 cols, Horizontal Bars + Indikasi) */}
                       <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
@@ -3080,357 +2849,102 @@ export default function App() {
 
         {/* PAGE 5: PENGATURAN (UPLOAD TERPISAH: 1. STOCK OPNAME & 2. PROFIT LOSS CONSOLIDATION) */}
         {activeTab === 'pengaturan' && (
-          <div className="space-y-5 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-              {/* KOTAK 1: UPLOAD KHUSUS LAPORAN STOCK OPNAME */}
-              <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/35 text-amber-800 dark:text-amber-300 text-xs font-extrabold uppercase tracking-wide">
-                    <FileSpreadsheet className="w-3.5 h-3.5" />
-                    <span>Fitur Upload 1 · Stok Gudang</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                      <GsapWordTitle text="Upload Laporan Stock Opname" />
-                    </h1>
-                    <InfoButton guideKey="upload" onOpen={setActiveInfoKey} />
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Khusus file Excel <strong>Stock Opname Detail Report</strong> (.xlsx / .xls). Tanggal otomatis dibaca dari kolom <em>Stock Opname Date</em> di dalam file.
-                  </p>
-                </div>
+          <div className="v2-grid">
+            <section className="v2-hero v2-span-full">
+              <div className="v2-hero-glow" />
+              <div className="relative">
+                <div className="v2-eyebrow">Pusat Data</div>
+                <div className="v2-hero-num" style={{ fontSize: 'clamp(2rem,6vw,3.6rem)' }}>Upload &amp; kelola laporan</div>
+                <p className="v2-hero-sub">{allMonths.length} bulan stok · {pnlReportList.length} periode laba rugi tersimpan di perangkat ini</p>
+              </div>
+            </section>
 
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => fileInputRef.current?.click()}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      fileInputRef.current?.click();
-                    }
-                  }}
-                  onDragEnter={(e) => {
-                    e.preventDefault();
-                    setIsDragging(true);
-                  }}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setIsDragging(true);
-                  }}
-                  onDragLeave={(e) => {
-                    e.preventDefault();
-                    setIsDragging(false);
-                  }}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setIsDragging(false);
-                    if (e.dataTransfer.files) {
-                      void handleStockFiles(e.dataTransfer.files);
-                    }
-                  }}
-                  className={`rounded-2xl border-2 border-dashed p-5 sm:p-6 cursor-pointer transition-colors flex flex-col items-center text-center space-y-3 ${
-                    isDragging
-                      ? 'border-amber-500 bg-amber-50/70 dark:border-amber-400 dark:bg-amber-950/25'
-                      : 'border-slate-300 dark:border-[#352E28] bg-slate-50/60 dark:bg-[#17120E] hover:border-amber-500 dark:hover:border-amber-400'
-                  }`}
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shadow-xs">
-                    <FileSpreadsheet className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm sm:text-base font-extrabold text-amber-800 dark:text-amber-300">
-                      Ketuk untuk pilih file Stock Opname (.xlsx / .xls)
-                    </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Atau tarik file Stock Opname ke kotak ini. Tanggal yang sama otomatis diperbarui tanpa dobel.
-                    </p>
-                  </div>
-                  <span className="btn-3d-primary px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>Pilih File Stock Opname</span>
-                  </span>
+            {[
+              { key: 'stok', title: 'Stock Opname', sub: 'File Stock Opname Detail Report (.xlsx/.xls). Tanggal dibaca otomatis dari kolom Stock Opname Date. Tanggal yang sama diperbarui tanpa dobel.', icon: <FileSpreadsheet className="w-6 h-6" />, guide: 'upload' as InfoGuideKey, open: () => fileInputRef.current?.click(), drop: (f: FileList) => void handleStockFiles(f) },
+              { key: 'pnl', title: 'Laba Rugi', sub: 'File Profit Loss Consolidation (.xlsx/.xls). Setelah dipilih muncul pop-up untuk menentukan tanggal & bulan periodenya.', icon: <Coins className="w-6 h-6" />, guide: 'profitLoss' as InfoGuideKey, open: () => pnlFileInputRef.current?.click(), drop: (f: FileList) => void handlePnlFiles(f) },
+            ].map((u) => (
+              <section
+                key={u.key}
+                className="v2-drop"
+                role="button"
+                tabIndex={0}
+                onClick={u.open}
+                onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add('is-over'); }}
+                onDragLeave={(e) => e.currentTarget.classList.remove('is-over')}
+                onDrop={(e) => { e.preventDefault(); e.currentTarget.classList.remove('is-over'); if (e.dataTransfer.files?.length) u.drop(e.dataTransfer.files); }}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="v2-drop-icon">{u.icon}</span>
+                  <span onClick={(e) => e.stopPropagation()}><InfoButton guideKey={u.guide} onOpen={setActiveInfoKey} /></span>
                 </div>
-              </MotionSection>
+                <h3 className="v2-drop-title">{u.title}</h3>
+                <p className="v2-drop-sub">{u.sub}</p>
+                <span className="wizzmie-pink-pill inline-flex items-center gap-2 px-5 py-2.5 text-sm mt-auto self-start">
+                  <Upload className="w-4 h-4" /> Pilih atau tarik file ke sini
+                </span>
+              </section>
+            ))}
 
-              {/* KOTAK 2: UPLOAD KHUSUS PROFIT LOSS CONSOLIDATION (DENGAN POP-UP PILIH TANGGAL & BULAN) */}
-              <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-500/35 text-fuchsia-800 dark:text-fuchsia-300 text-xs font-extrabold uppercase tracking-wide">
-                    <Coins className="w-3.5 h-3.5" />
-                    <span>Fitur Upload 2 · Pilih Tanggal Manual</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                      <GsapWordTitle text="Upload Profit Loss Consolidation" />
-                    </h2>
-                    <InfoButton guideKey="profitLoss" onOpen={setActiveInfoKey} />
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Khusus file <strong>Profit Loss Consolidation</strong> (.xlsx / .xls). Setelah file dipilih, akan muncul <strong>pop-up pemilihan tanggal &amp; bulan</strong> (misal upload ke-1: <strong>1–16 Nov 2026</strong>, upload ke-2: <strong>18 Nov 2026</strong>) agar tidak saling menimpa.
-                  </p>
-                </div>
-
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => pnlFileInputRef.current?.click()}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      pnlFileInputRef.current?.click();
-                    }
-                  }}
-                  onDragEnter={(e) => {
-                    e.preventDefault();
-                    setIsPnlDragging(true);
-                  }}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setIsPnlDragging(true);
-                  }}
-                  onDragLeave={(e) => {
-                    e.preventDefault();
-                    setIsPnlDragging(false);
-                  }}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setIsPnlDragging(false);
-                    if (e.dataTransfer.files) {
-                      void handlePnlFiles(e.dataTransfer.files);
-                    }
-                  }}
-                  className={`rounded-2xl border-2 border-dashed p-5 sm:p-6 cursor-pointer transition-colors flex flex-col items-center text-center space-y-3 ${
-                    isPnlDragging
-                      ? 'border-fuchsia-500 bg-fuchsia-50/70 dark:border-fuchsia-400 dark:bg-fuchsia-950/25'
-                      : 'border-slate-300 dark:border-[#352E28] bg-slate-50/60 dark:bg-[#17120E] hover:border-fuchsia-500 dark:hover:border-fuchsia-400'
-                  }`}
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-fuchsia-100/90 dark:bg-fuchsia-500/20 text-fuchsia-700 dark:text-fuchsia-300 flex items-center justify-center shadow-xs">
-                    <Coins className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm sm:text-base font-extrabold text-fuchsia-800 dark:text-fuchsia-300">
-                      Ketuk untuk pilih file Profit Loss Consolidation (.xlsx / .xls)
-                    </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Pop-up tanggal &amp; bulan otomatis terbuka setelah file dipilih.Setiap periode disimpan terpisah sesuai tanggal yang ditentukan.
-                    </p>
-                  </div>
-                  <span className="btn-3d-primary px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
-                    <CalendarDays className="w-3.5 h-3.5" />
-                    <span>Pilih File Profit Loss &amp; Atur Tanggal</span>
-                  </span>
-                </div>
-              </MotionSection>
-            </div>
+            <section className="v2-panel">
+              <header className="v2-panel-head"><h3>Tampilan</h3></header>
+              <button type="button" className="v2-theme" onClick={() => setIsDark((prev) => !prev)}>
+                <span className="v2-kpi-icon" style={{ ['--k' as string]: 'var(--ember)' }}>{isDark ? <Moon /> : <Sun />}</span>
+                <span className="flex-1 text-left"><b className="block">{isDark ? 'Midnight Ember' : 'Terang'}</b><small>Ketuk untuk ganti ke {isDark ? 'tema terang' : 'Midnight Ember'}</small></span>
+                <span className={`v2-switch ${isDark ? 'is-on' : ''}`}><i /></span>
+              </button>
+            </section>
 
             {lastUpload && (
-              <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                      <GsapWordTitle text="Upload Stock Opname Berhasil" />
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 tabular-nums">
-                      Semua <strong>{lastUpload.totalRows} catatan stok</strong> ({lastUpload.uniqueProducts} jenis barang: {lastUpload.diffRows} selisih, {lastUpload.pasRows} pas) sudah masuk ke{' '}
-                      <strong>
-                        {lastUpload.monthsAffected.map(formatMonthId).join(', ')}
-                      </strong>
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('harian')}
-                    className="btn-3d-primary px-4 py-2.5 text-sm font-semibold rounded-xl flex items-center gap-2 self-start sm:self-auto min-h-[44px] whitespace-nowrap cursor-pointer"
-                  >
-                    <span>Lihat Hasil di Harian</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm">
-                  <div>
-                    <div className="font-semibold text-emerald-700 dark:text-emerald-400">
-                      Tanggal baru ({lastUpload.addedDates.length})
-                    </div>
-                    <p className="mt-1 text-slate-600 dark:text-slate-300">
-                      {lastUpload.addedDates.length > 0
-                        ? lastUpload.addedDates.map(formatDateId).join(', ')
-                        : 'Tidak ada tanggal baru.'}
-                    </p>
-                  </div>
-                  <div>
-                    <div className="font-semibold text-amber-700 dark:text-amber-300">
-                      Tanggal diperbarui ({lastUpload.updatedDates.length})
-                    </div>
-                    <p className="mt-1 text-slate-600 dark:text-slate-300">
-                      {lastUpload.updatedDates.length > 0
-                        ? lastUpload.updatedDates.map(formatDateId).join(', ')
-                        : 'Tidak ada yang diperbarui.'}
-                    </p>
-                  </div>
-                </div>
-              </MotionSection>
-            )}
-
-            {/* Daftar Periode Profit Loss Consolidation yang Tersimpan */}
-            {pnlReportList.length > 0 && (
-              <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                      <GsapWordTitle text="Periode Profit Loss Consolidation yang Tersimpan" />
-                    </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Setiap periode disimpan terpisah sesuai tanggal yang Anda pilih dan dapat dipantau di menu Laba Rugi.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('labarugi')}
-                    className="btn-3d-primary px-3.5 py-2 text-xs font-bold rounded-xl self-start sm:self-auto cursor-pointer"
-                  >
-                    Buka Menu Laba Rugi →
-                  </button>
-                </div>
-
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {pnlReportList.map((rep) => {
-                    const daysCount = getPnlPeriodDays(rep);
-                    const perDayNetSales = rep.netSales / Math.max(1, daysCount);
-                    return (
-                      <div
-                        key={rep.id}
-                        className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                      >
-                        <div className="space-y-0.5">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-extrabold text-slate-900 dark:text-white">
-                              {formatPnlPeriodRange(rep)}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">
-                              {formatMonthId(rep.monthKey)} · {daysCount} hari
-                            </span>
-                            {rep.fileName && (
-                              <span className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[220px]">
-                                ({rep.fileName})
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono tabular-nums">
-                            Net Sales:{' '}
-                            <strong className="text-emerald-700 dark:text-emerald-400">
-                              {formatSignedRupiah(rep.netSales)}
-                            </strong>{' '}
-                            ({formatSignedRupiah(perDayNetSales)}/hari) · Net Profit:{' '}
-                            <strong>{formatSignedRupiah(rep.netProfit)}</strong>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 self-start sm:self-auto">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedPnlMonth(rep.id);
-                              setActiveTab('labarugi');
-                            }}
-                            className="btn-3d-soft px-3 py-1.5 text-xs font-semibold rounded-xl text-slate-800 dark:text-slate-100 min-h-[36px] cursor-pointer"
-                          >
-                            Buka Laba Rugi
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeletePnlMonth(rep.id)}
-                            className="btn-3d-soft px-3 py-1.5 text-xs font-semibold rounded-xl text-rose-600 dark:text-rose-400 min-h-[36px] cursor-pointer"
-                          >
-                            Hapus
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </MotionSection>
-            )}
-
-            {allMonths.length > 0 && (
-              <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 space-y-3">
-                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                  <GsapWordTitle text="Data Bulan Stock Opname yang Tersimpan" />
-                </h2>
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {allMonths.map((m) => (
-                    <div
-                      key={m}
-                      className="py-3 flex items-center justify-between gap-3"
-                    >
-                      <div>
-                        <div className="font-semibold text-slate-900 dark:text-white">
-                          {formatMonthId(m)}
-                        </div>
-                        <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 tabular-nums">
-                          {monthCounts[m]} hari tersimpan
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleSelectMonth(m);
-                          setActiveTab('harian');
-                        }}
-                        className="btn-3d-soft px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-800 dark:text-slate-100 min-h-[40px] cursor-pointer"
-                      >
-                        Buka Bulan Ini
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </MotionSection>
-            )}
-
-            <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 space-y-5">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#451300] dark:text-white">
-                  <GsapWordTitle text="Pengaturan Tampilan" />
-                </h2>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                  Pilih tema tampilan Wizzmie Pink &amp; Plum (Cerah) atau Navy &amp; Gold (Gelap) sesuai kenyamanan Anda.
+              <section className="v2-panel v2-span-full v2-success">
+                <header className="v2-panel-head flex-wrap">
+                  <h3><Check className="w-4 h-4 inline" /> Upload Stock Opname berhasil</h3>
+                  <button type="button" className="v2-ghost" onClick={() => setActiveTab('harian')}>Lihat di Harian <ArrowRight className="w-4 h-4" /></button>
+                </header>
+                <p className="text-sm" style={{ color: 'var(--v2-mute)' }}>
+                  <b style={{ color: 'var(--v2-fg)' }}>{lastUpload.totalRows} catatan</b> · {lastUpload.uniqueProducts} jenis barang · {lastUpload.diffRows} selisih · {lastUpload.pasRows} pas → {lastUpload.monthsAffected.map(formatMonthId).join(', ')}
                 </p>
-              </div>
-
-              <div className="pt-2 border-t border-[#F9D6C9] dark:border-slate-800/90">
-                <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div className="font-semibold text-[#451300] dark:text-white">
-                      Tema Tampilan
-                    </div>
-                    <div className="text-sm text-slate-500 dark:text-slate-400">
-                      {isDark
-                        ? 'Aktif: Tema Midnight Ember'
-                        : 'Aktif: Tema Terang (Cream & Ember)'}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsDark((prev) => !prev)}
-                    className="btn-3d-soft px-4 py-2.5 text-sm font-semibold rounded-xl text-[#451300] dark:text-slate-100 flex items-center gap-2 self-start sm:self-auto min-h-[44px] cursor-pointer"
-                  >
-                    {isDark ? (
-                      <Sun className="w-4 h-4 text-amber-400" />
-                    ) : (
-                      <Moon className="w-4 h-4 text-[#BE490C]" />
-                    )}
-                    <span>
-                      {isDark
-                        ? 'Pakai Tema Terang'
-                        : 'Ganti ke Tema Midnight Ember'}
-                    </span>
-                  </button>
+                <div className="grid sm:grid-cols-2 gap-3 mt-3 text-sm">
+                  <div className="v2-cat"><b className="v2-t-pos">Tanggal baru ({lastUpload.addedDates.length})</b><small className="block mt-1">{lastUpload.addedDates.length ? lastUpload.addedDates.map(formatDateId).join(', ') : 'Tidak ada tanggal baru.'}</small></div>
+                  <div className="v2-cat"><b style={{ color: 'var(--ember)' }}>Diperbarui ({lastUpload.updatedDates.length})</b><small className="block mt-1">{lastUpload.updatedDates.length ? lastUpload.updatedDates.map(formatDateId).join(', ') : 'Tidak ada yang diperbarui.'}</small></div>
                 </div>
+              </section>
+            )}
+
+            <section className="v2-panel v2-span-full lg:col-span-1">
+              <header className="v2-panel-head"><h3>Bulan Stok Tersimpan</h3><span>{allMonths.length}</span></header>
+              <div className="flex flex-col gap-2">
+                {allMonths.map((m) => (
+                  <button key={m} type="button" className="v2-row" onClick={() => { handleSelectMonth(m); setActiveTab('harian'); }}>
+                    <span className="v2-row-badge">{m.slice(5)}</span>
+                    <span className="flex-1 text-left"><b className="block">{formatMonthId(m)}</b><small>{monthCounts[m]} hari tersimpan</small></span>
+                    <ChevronRight className="w-4 h-4 opacity-50" />
+                  </button>
+                ))}
+                {!allMonths.length && <div className="v2-empty">Belum ada data stok.</div>}
               </div>
-            </MotionSection>
+            </section>
+
+            <section className="v2-panel v2-span-2">
+              <header className="v2-panel-head"><h3>Periode Laba Rugi Tersimpan</h3><span>{pnlReportList.length}</span></header>
+              <div className="flex flex-col gap-2">
+                {pnlReportList.map((rep) => {
+                  const daysCount = getPnlPeriodDays(rep);
+                  const perDay = rep.netSales / Math.max(1, daysCount);
+                  return (
+                    <div key={rep.id} className="v2-row">
+                      <span className="v2-row-badge">{daysCount}h</span>
+                      <span className="flex-1 min-w-0">
+                        <b className="block truncate">{formatPnlPeriodRange(rep)} <small>· {formatMonthId(rep.monthKey)}{rep.fileName ? ` · ${rep.fileName}` : ''}</small></b>
+                        <small>Net Sales <span className="v2-t-pos">{formatSignedRupiah(rep.netSales)}</span> ({formatSignedRupiah(perDay)}/hari) · Net Profit <b>{formatSignedRupiah(rep.netProfit)}</b></small>
+                      </span>
+                      <button type="button" className="v2-ghost" onClick={() => { setSelectedPnlMonth(rep.id); setActiveTab('labarugi'); }}>Buka</button>
+                      <button type="button" className="v2-ghost v2-t-neg" onClick={() => handleDeletePnlMonth(rep.id)}>Hapus</button>
+                    </div>
+                  );
+                })}
+                {!pnlReportList.length && <div className="v2-empty">Belum ada laporan laba rugi.</div>}
+              </div>
+            </section>
           </div>
         )}
 

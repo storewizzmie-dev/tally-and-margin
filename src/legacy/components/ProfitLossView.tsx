@@ -276,41 +276,50 @@ export function ProfitLossView({
   };
 
   return (
-    <div className="space-y-5">
-      {/* Hero Banner */}
-      <MotionSection className="wizzmie-hero-card relative overflow-hidden rounded-2xl p-4 sm:p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-          <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-lg shadow-amber-500/20 shrink-0">
-              <div className="w-full h-full rounded-2xl bg-slate-900 dark:bg-[#241D18] flex items-center justify-center text-amber-400">
-                <FileSpreadsheet className="w-8 h-8 sm:w-9 sm:h-9" />
-              </div>
+    <div className="space-y-5 v2-pnl">
+      {/* V2 Hero */}
+      <section className="v2-hero">
+        <div className="v2-hero-glow" />
+        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="min-w-0">
+            <div className="v2-eyebrow">
+              Laba Bersih · {formatPnlPeriodRange(report)}
+              <InfoButton guideKey="profitLoss" onOpen={onOpenInfo} />
             </div>
-
-            <div className="min-w-0 space-y-1">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 truncate">
-                  Profit Loss Consolidation
-                </span>
-                <InfoButton guideKey="profitLoss" onOpen={onOpenInfo} />
-              </div>
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight">
-                  <GsapWordTitle text="Laba Rugi" />
-                </h1>
-                <span className="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 tracking-tight">
-                  <GsapWordTitle text={formatPnlPeriodRange(report)} />
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 tabular-nums">
-                Bulan: <strong>{formatMonthId(report.monthKey)}</strong> · Periode: <strong>{formatPnlPeriodRange(report)}</strong>
-                {report.fileName ? ` · File: ${report.fileName}` : ''}
-              </p>
+            <div className={`v2-hero-num ${isNetLoss ? 'v2-t-neg' : 'v2-t-pos'}`}>
+              {formatSignedRupiah(report.netProfit)}
             </div>
+            <p className="v2-hero-sub">
+              Margin {pct(report.netProfit)} dari Net Sales {formatRupiah(report.netSales)}
+              {report.branchName ? ` · ${report.branchName}` : ''}
+            </p>
           </div>
-
+          <div className="v2-share w-full lg:max-w-md">
+            {(() => {
+              const ns = Math.max(1, Math.abs(report.netSales));
+              const parts = [
+                { k: 'HPP', v: Math.abs(report.totalCogs), c: 'v2-share-cogs' },
+                { k: 'Biaya Operasional', v: Math.abs(report.totalOpex), c: 'v2-share-opex' },
+                { k: 'Laba', v: Math.max(0, report.netProfit), c: 'v2-share-profit' },
+              ];
+              return (
+                <>
+                  <div className="v2-share-bar">
+                    {parts.map((pp) => (
+                      <i key={pp.k} className={pp.c} style={{ width: `${Math.min(100, (pp.v / ns) * 100)}%` }} />
+                    ))}
+                  </div>
+                  <div className="v2-share-legend">
+                    {parts.map((pp) => (
+                      <span key={pp.k}><i className={pp.c} />{pp.k} <b>{((pp.v / ns) * 100).toFixed(1)}%</b></span>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
         </div>
-      </MotionSection>
+      </section>
 
       {/* Period / Report Switcher */}
       <section className="flex flex-wrap items-center justify-between gap-2.5">
@@ -329,11 +338,7 @@ export function ProfitLossView({
                   setSelectedKpiDesc(null);
                   setDeleteArmedMonth(null);
                 }}
-                className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl min-h-[40px] whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'btn-3d-primary'
-                    : 'btn-3d-soft text-slate-700 dark:text-slate-200'
-                }`}
+                className={`v2-chip ${isActive ? 'is-on' : ''}`}
               >
                 {formatPnlPeriodRange(r)}
               </button>
