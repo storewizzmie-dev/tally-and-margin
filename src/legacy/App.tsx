@@ -176,7 +176,7 @@ const KEPERLUAN_GROUP_DEFINITIONS: KeperluanGroupMeta[] = [
     shortLabel: 'Bahan Makanan',
     indicationNeg: 'Potensi waste / takaran porsi berlebih',
     indicationPos: 'Potensi porsi kurang / belum terpotong di sistem',
-    barColor: '#E0139C',
+    barColor: '#D65106',
     badgeClass:
       'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/30',
   },
@@ -186,7 +186,7 @@ const KEPERLUAN_GROUP_DEFINITIONS: KeperluanGroupMeta[] = [
     shortLabel: 'Kemasan & Plastik',
     indicationNeg: 'Potensi salah input / tercecer / hilang',
     indicationPos: 'Potensi salah hitung pack/pcs atau take-away belum tercatat',
-    barColor: '#F59E0B',
+    barColor: '#95C747',
     badgeClass:
       'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
   },
@@ -196,7 +196,7 @@ const KEPERLUAN_GROUP_DEFINITIONS: KeperluanGroupMeta[] = [
     shortLabel: 'Bahan Minuman',
     indicationNeg: 'Potensi takaran resep berlebih / tumpah di bar',
     indicationPos: 'Potensi takaran minuman kurang / selisih konversi botol-ml',
-    barColor: '#3B82F6',
+    barColor: '#928573',
     badgeClass:
       'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-500/30',
   },
@@ -206,7 +206,7 @@ const KEPERLUAN_GROUP_DEFINITIONS: KeperluanGroupMeta[] = [
     shortLabel: 'Operasional',
     indicationNeg: 'Pemakaian kebersihan toko / selisih pencatatan',
     indicationPos: 'Stok gudang operasional belum diinput pemakaian',
-    barColor: '#8B5CF6',
+    barColor: '#D65106',
     badgeClass:
       'bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-500/30',
   },
@@ -313,7 +313,7 @@ export default function App() {
   const [pendingPnlBatchTotal, setPendingPnlBatchTotal] = useState<number>(0);
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(THEME_KEY) === 'dark';
+      return localStorage.getItem(THEME_KEY) !== 'light';
     } catch {
       return false;
     }
@@ -869,28 +869,24 @@ export default function App() {
         }}
       />
 
-      {/* Top Navigation Bar (Clean 3-Zone Contract) */}
-      <header className="md:sticky md:top-0 z-30 bg-white/95 dark:bg-[#081226]/95 backdrop-blur-md border-b border-[#EBC7E9] dark:border-[#1C3259] shadow-[0_4px_20px_-10px_rgba(110,17,104,0.14)]">
-        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-10 h-14 md:h-16 flex items-center justify-between gap-6">
+      {/* Floating command bar */}
+      <header className="md:sticky md:top-4 z-30 px-3 sm:px-6 lg:px-10 pt-3 md:pt-0">
+        <div className="wz-navbar max-w-[1200px] mx-auto h-16 px-3 sm:px-4 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => {
               setActiveKeperluanPageId(null);
               setActiveTab('harian');
             }}
-            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF35B8] to-[#C61196] dark:from-amber-400 dark:to-amber-500 flex items-center justify-center font-black text-white dark:text-slate-950 text-base shadow-md shadow-[#E0139C]/25 dark:shadow-amber-500/20 shrink-0">
-              W
-            </span>
+            <span className="wz-logo">W</span>
             <span className="leading-tight">
-              <span className="font-display block text-sm sm:text-base font-bold tracking-tight text-[#391042] dark:text-white">
-                Pantau Stok Opname
-              </span>
+              <span className="wz-brand block">Stok<span className="wz-brand-accent">Opname</span></span>
+              <span className="wz-brand-sub hidden sm:block">Wizzmie Control Room</span>
             </span>
           </button>
-
-          <nav className="hidden md:flex items-center gap-6 h-full">
+          <nav className="hidden md:flex items-center gap-1 wz-nav-track">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -901,16 +897,10 @@ export default function App() {
                     setActiveKeperluanPageId(null);
                     setActiveTab(item.id);
                   }}
-                  className={`relative h-full px-1 text-sm font-bold transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
-                    isActive
-                      ? 'text-[#C61196] dark:text-amber-400'
-                      : 'text-[#6E4877] dark:text-slate-400 hover:text-[#391042] dark:hover:text-white'
-                  }`}
+                  className={`wz-nav-item ${isActive ? 'is-active' : ''}`}
                 >
+                  <span className="wz-nav-icon">{item.icon}</span>
                   <span>{item.label}</span>
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#E0139C] dark:bg-amber-400 rounded-full" />
-                  )}
                 </button>
               );
             })}
@@ -1350,16 +1340,16 @@ export default function App() {
               })();
 
               return (
-                <MotionSection className="rounded-2xl bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] p-4 sm:p-5 space-y-4 shadow-xs">
+                <MotionSection className="rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] p-4 sm:p-5 space-y-4 shadow-xs">
                   {/* Top Header: Only Keuntungan (Net Sales) + Compact Per Hari / Per Bulan Toggle */}
-                  <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[#F3E2F1] dark:border-[#1B3258]">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[#ECE7E2] dark:border-[#322B25]">
                     <div className="flex flex-wrap items-baseline gap-2.5">
-                      <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] text-[#C61196] dark:text-[#FFC400]">
+                      <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
                         {hasAnyPnlInCombined
                           ? 'GRAFIK KEUNTUNGAN (NET SALES)'
                           : 'GRAFIK KEUNTUNGAN'}
                       </span>
-                      <span className="text-lg sm:text-xl font-black font-mono text-[#391042] dark:text-white tabular-nums tracking-tight">
+                      <span className="text-lg sm:text-xl font-black font-mono text-[#451300] dark:text-white tabular-nums tracking-tight">
                         {headerNetSalesVal < 0 ? '-' : ''}
                         {formatRupiah(headerNetSalesVal)}
                       </span>
@@ -1367,14 +1357,14 @@ export default function App() {
 
                     {/* Compact Mode Toggle & Gabung Semua */}
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <div className="inline-flex items-center rounded-full bg-[#FAF5FC] dark:bg-[#0A162B] border border-[#EBC7E9] dark:border-[#243F6E] p-0.5">
+                      <div className="inline-flex items-center rounded-full bg-[#FBF6F1] dark:bg-[#17120E] border border-[#F8C8B6] dark:border-[#3E3731] p-0.5">
                         <button
                           type="button"
                           onClick={() => setCombinedChartTab('daily_timeline')}
                           className={`px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer leading-none ${
                             combinedChartTab === 'daily_timeline'
-                              ? 'bg-gradient-to-r from-[#E0139C] to-[#7E22CE] text-white shadow-xs'
-                              : 'text-[#6E4877] dark:text-slate-300 hover:text-[#C61196]'
+                              ? 'bg-gradient-to-r from-[#D65106] to-[#A33D05] text-white shadow-xs'
+                              : 'text-[#814730] dark:text-slate-300 hover:text-[#BE490C]'
                           }`}
                         >
                           Per Hari ({combinedTimelineDays.length})
@@ -1384,8 +1374,8 @@ export default function App() {
                           onClick={() => setCombinedChartTab('month_compare')}
                           className={`px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer leading-none ${
                             combinedChartTab === 'month_compare'
-                              ? 'bg-gradient-to-r from-[#E0139C] to-[#7E22CE] text-white shadow-xs'
-                              : 'text-[#6E4877] dark:text-slate-300 hover:text-[#C61196]'
+                              ? 'bg-gradient-to-r from-[#D65106] to-[#A33D05] text-white shadow-xs'
+                              : 'text-[#814730] dark:text-slate-300 hover:text-[#BE490C]'
                           }`}
                         >
                           Per Bulan
@@ -1398,7 +1388,7 @@ export default function App() {
                           onClick={() =>
                             setSelectedCombinedMonths(availableCombinedMonths)
                           }
-                          className="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#FDF2FA] hover:bg-[#FCE4F6] dark:bg-[#132548] border border-[#EBC7E9] dark:border-[#243F6E] text-[#7E22CE] dark:text-amber-300 transition-colors cursor-pointer leading-none"
+                          className="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#F9F5F0] hover:bg-[#FEE7DE] dark:bg-[#26201B] border border-[#F8C8B6] dark:border-[#3E3731] text-[#A33D05] dark:text-amber-300 transition-colors cursor-pointer leading-none"
                         >
                           Gabung ({availableCombinedMonths.length} Bln)
                         </button>
@@ -1409,13 +1399,13 @@ export default function App() {
                   {/* Selected Day Quick Detail Bar (when in Per Hari mode) */}
                   {combinedChartTab === 'daily_timeline' &&
                     selectedCombinedDayObj && (
-                      <div className="rounded-xl bg-[#FDF7FC] dark:bg-[#10203D] border border-[#EBC7E9] dark:border-[#243F6E] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="rounded-xl bg-[#FDF8F3] dark:bg-[#211B16] border border-[#F8C8B6] dark:border-[#3E3731] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-[#E0139C] to-[#7E22CE] text-white font-extrabold text-[11px]">
+                          <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-[#D65106] to-[#A33D05] text-white font-extrabold text-[11px]">
                             {formatDateFullId(selectedCombinedDayObj.date)}
                           </span>
                           {selectedCombinedDayObj.pnlPeriodLabel && (
-                            <span className="px-2 py-0.5 rounded-md bg-[#F7E8F6] dark:bg-purple-500/20 border border-[#EBC7E9] dark:border-purple-400/35 text-[#7E22CE] dark:text-purple-200 font-bold text-[11px]">
+                            <span className="px-2 py-0.5 rounded-md bg-[#F1EDE8] dark:bg-purple-500/20 border border-[#F8C8B6] dark:border-purple-400/35 text-[#A33D05] dark:text-purple-200 font-bold text-[11px]">
                               Periode: {selectedCombinedDayObj.pnlPeriodLabel}
                             </span>
                           )}
@@ -1423,9 +1413,9 @@ export default function App() {
 
                         <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums">
                           {selectedCombinedDayObj.dailyPnlProfit !== null && (
-                            <span className="text-[#6E4877] dark:text-slate-300">
+                            <span className="text-[#814730] dark:text-slate-300">
                               Net Sales/Hr:{' '}
-                              <strong className="text-[#C61196] dark:text-amber-300">
+                              <strong className="text-[#BE490C] dark:text-amber-300">
                                 {selectedCombinedDayObj.dailyPnlProfit >= 0
                                   ? '+'
                                   : '-'}
@@ -1443,7 +1433,7 @@ export default function App() {
                                   selectedCombinedDayObj.date
                                 )
                               }
-                              className="px-2 py-0.5 rounded-md bg-white hover:bg-[#FCE8F8] dark:bg-[#172D54] border border-[#EBC7E9] dark:border-[#2B4C82] font-sans font-bold text-[11px] text-[#7E22CE] dark:text-white cursor-pointer"
+                              className="px-2 py-0.5 rounded-md bg-white hover:bg-[#FEEAE2] dark:bg-[#2E2721] border border-[#F8C8B6] dark:border-[#4A423D] font-sans font-bold text-[11px] text-[#A33D05] dark:text-white cursor-pointer"
                             >
                               Buka Tanggal →
                             </button>
@@ -1472,9 +1462,9 @@ export default function App() {
                             x2="0"
                             y2="1"
                           >
-                            <stop offset="0%" stopColor="#F472B6" />
-                            <stop offset="50%" stopColor="#D91B98" />
-                            <stop offset="100%" stopColor="#7E22CE" />
+                            <stop offset="0%" stopColor="#FE7A43" />
+                            <stop offset="50%" stopColor="#D24E00" />
+                            <stop offset="100%" stopColor="#A33D05" />
                           </linearGradient>
 
                           {/* Soft Pink-Lavender Gradient for Inactive Bars on White */}
@@ -1485,8 +1475,8 @@ export default function App() {
                             x2="0"
                             y2="1"
                           >
-                            <stop offset="0%" stopColor="#F9EAF7" />
-                            <stop offset="100%" stopColor="#EDD6F3" />
+                            <stop offset="0%" stopColor="#F3EEEA" />
+                            <stop offset="100%" stopColor="#FBD6C8" />
                           </linearGradient>
 
                           {/* Soft Pink-Purple Glow Filter for the Smooth Curve */}
@@ -1501,7 +1491,7 @@ export default function App() {
                               dx="0"
                               dy="2"
                               stdDeviation="3"
-                              floodColor="#C61196"
+                              floodColor="#BE490C"
                               floodOpacity="0.32"
                             />
                           </filter>
@@ -1519,7 +1509,7 @@ export default function App() {
                                 x={plotLeft - 10}
                                 y={yPos + 4}
                                 textAnchor="end"
-                                fill="#7D4E85"
+                                fill="#924D32"
                                 fontSize="10"
                                 fontFamily="ui-monospace, monospace"
                               >
@@ -1532,7 +1522,7 @@ export default function App() {
                                 y1={yPos}
                                 x2={svgW - plotRight}
                                 y2={yPos}
-                                stroke="#F2DFEE"
+                                stroke="#E9E5E0"
                                 strokeWidth="1"
                               />
                             </g>
@@ -1578,7 +1568,7 @@ export default function App() {
                                       y1={plotTop - 10}
                                       x2={pt.cx - Math.round(colSlotW / 2)}
                                       y2={baseY}
-                                      stroke="rgba(198, 17, 150, 0.35)"
+                                      stroke="rgba(190,73,12, 0.35)"
                                       strokeWidth="1.5"
                                       strokeDasharray="4 4"
                                     />
@@ -1586,7 +1576,7 @@ export default function App() {
                                       x={pt.cx}
                                       y={plotTop - 14}
                                       textAnchor="middle"
-                                      fill="#C61196"
+                                      fill="#BE490C"
                                       fontSize="9"
                                       fontWeight="800"
                                     >
@@ -1610,10 +1600,10 @@ export default function App() {
                                 }
                                 stroke={
                                   pt.isFocused
-                                    ? '#7E22CE'
+                                    ? '#A33D05'
                                     : pt.isActive
                                     ? 'transparent'
-                                    : '#EBC7E9'
+                                    : '#F8C8B6'
                                 }
                                 strokeWidth={pt.isFocused ? '2' : '1'}
                               />
@@ -1624,7 +1614,7 @@ export default function App() {
                                   x={pt.cx}
                                   y={Math.max(12, pt.barY - 6)}
                                   textAnchor="middle"
-                                  fill="#581C87"
+                                  fill="#722600"
                                   fontSize="10.5"
                                   fontWeight="800"
                                   fontFamily="ui-monospace, monospace"
@@ -1641,7 +1631,7 @@ export default function App() {
                           <path
                             d={smoothCurvePath}
                             fill="none"
-                            stroke="#C61196"
+                            stroke="#BE490C"
                             strokeWidth="2.75"
                             strokeLinecap="round"
                             filter="url(#refMagentaGlow)"
@@ -1667,14 +1657,14 @@ export default function App() {
                                 cx={pt.cx}
                                 cy={pt.lineY}
                                 r="6.5"
-                                fill="rgba(224, 19, 156, 0.2)"
+                                fill="rgba(214,81,6, 0.2)"
                               />
                               <circle
                                 cx={pt.cx}
                                 cy={pt.lineY}
                                 r="4"
                                 fill="#FFFFFF"
-                                stroke="#7E22CE"
+                                stroke="#A33D05"
                                 strokeWidth="2.5"
                               />
                             </g>
@@ -1703,8 +1693,8 @@ export default function App() {
                               style={{ width: `${colSlotW}px` }}
                               className={`py-1 px-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider text-center truncate transition-all cursor-pointer ${
                                 pt.isFocused
-                                  ? 'bg-gradient-to-r from-[#E0139C] to-[#7E22CE] text-white shadow-xs'
-                                  : 'bg-[#FDF5FC] hover:bg-[#FCE8F8] dark:bg-[#10203D] border border-[#EBC7E9] dark:border-[#243F6E] text-[#5B2163] dark:text-slate-200'
+                                  ? 'bg-gradient-to-r from-[#D65106] to-[#A33D05] text-white shadow-xs'
+                                  : 'bg-[#FBF7F2] hover:bg-[#FEEAE2] dark:bg-[#211B16] border border-[#F8C8B6] dark:border-[#3E3731] text-[#6B2300] dark:text-slate-200'
                               }`}
                             >
                               {pt.bottomLabel}
@@ -1717,12 +1707,12 @@ export default function App() {
 
                   {/* Bottom 12-Month Selector Bar (White + Pink + Purple Theme) */}
                   <div className="pt-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#7D4E85] dark:text-slate-300 mb-1.5 flex items-center justify-between">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#924D32] dark:text-slate-300 mb-1.5 flex items-center justify-between">
                       <span>
                         Klik Bulan untuk Menggabungkan / Memisahkan Data (
                         {activeYearStr}):
                       </span>
-                      <span className="text-[#C61196] dark:text-amber-300">
+                      <span className="text-[#BE490C] dark:text-amber-300">
                         Aktif:{' '}
                         {effectiveCombinedMonths
                           .map((m) => formatMonthId(m))
@@ -1759,10 +1749,10 @@ export default function App() {
                             }}
                             className={`py-1.5 px-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider text-center transition-all ${
                               isSelected && hasData
-                                ? 'bg-gradient-to-r from-[#E0139C] to-[#7E22CE] border-b-[2px] border-[#581C87] text-white shadow-xs cursor-pointer'
+                                ? 'bg-gradient-to-r from-[#D65106] to-[#A33D05] border-b-[2px] border-[#722600] text-white shadow-xs cursor-pointer'
                                 : hasData
-                                ? 'bg-[#FDF5FC] hover:bg-[#FCE8F8] dark:bg-[#132548] border border-[#EBC7E9] dark:border-[#243F6E] text-[#5B2163] dark:text-slate-200 cursor-pointer'
-                                : 'bg-slate-50 dark:bg-[#0A1428] border border-slate-200/70 dark:border-[#192D52] text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                                ? 'bg-[#FBF7F2] hover:bg-[#FEEAE2] dark:bg-[#26201B] border border-[#F8C8B6] dark:border-[#3E3731] text-[#6B2300] dark:text-slate-200 cursor-pointer'
+                                : 'bg-slate-50 dark:bg-[#15100D] border border-slate-200/70 dark:border-[#2E2721] text-slate-400 dark:text-slate-600 cursor-not-allowed'
                             }`}
                           >
                             <div className="truncate">{mItem.label}</div>
@@ -1967,11 +1957,11 @@ export default function App() {
 
                   // Category Donut Breakdown
                   const donutColors = [
-                    '#E0139C',
-                    '#64748B',
-                    '#F59E0B',
-                    '#3B82F6',
-                    '#A855F7',
+                    '#D65106',
+                    '#6B6560',
+                    '#95C747',
+                    '#928573',
+                    '#E15400',
                   ];
                   const topCategories = summary.categoryStats.slice(0, 5);
                   const totalCatAbs =
@@ -2008,7 +1998,7 @@ export default function App() {
                               `${s.color} ${s.startDeg.toFixed(1)}deg ${s.endDeg.toFixed(1)}deg`
                           )
                           .join(', ')})`
-                      : 'conic-gradient(#E0139C 0deg 360deg)';
+                      : 'conic-gradient(#D65106 0deg 360deg)';
 
                   const rankedItems = (
                     rankMode === 'neg'
@@ -2021,20 +2011,20 @@ export default function App() {
                       : Math.abs(summary.totalPos)) || 1;
 
                   return (
-                    <div className="surface-3d rounded-3xl p-3.5 sm:p-5 space-y-4 border border-[#EBC7E9] dark:border-[#243F6E]">
+                    <div className="surface-3d rounded-3xl p-3.5 sm:p-5 space-y-4 border border-[#F8C8B6] dark:border-[#3E3731]">
                       {/* ROW 0: EXECUTIVE HEADER BANNER (Crown Left · Centered Spaced Title · Period & Controls Right) */}
-                      <section className="rounded-2xl bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
+                      <section className="rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
                         {/* Left: Crown Emblem + Branch Badge */}
                         <div className="flex items-center justify-between lg:justify-start gap-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FDE4F7] dark:bg-amber-400/15 border border-[#F2BCE7] dark:border-amber-400/35 flex items-center justify-center text-[#C61196] dark:text-[#FFC400] shrink-0 shadow-xs">
+                            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FEE7DE] dark:bg-amber-400/15 border border-[#FEBFA8] dark:border-amber-400/35 flex items-center justify-center text-[#BE490C] dark:text-[#ACE25B] shrink-0 shadow-xs">
                               <Crown className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
                             </div>
                             <div className="lg:hidden">
-                              <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#C61196] dark:text-[#FFC400]">
+                              <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#BE490C] dark:text-[#ACE25B]">
                                 RINGKASAN EKSEKUTIF STOK
                               </div>
-                              <div className="text-[11px] font-semibold text-[#6E4877] dark:text-[#A8B9D3]">
+                              <div className="text-[11px] font-semibold text-[#814730] dark:text-[#BEB6AC]">
                                 {summary.locationName ||
                                   summary.branchName ||
                                   'Pantau Stok Opname'}
@@ -2053,7 +2043,7 @@ export default function App() {
                         {/* Center: All-Caps Wide-Tracking Title */}
                         <div className="hidden lg:flex flex-col items-center text-center">
                           <div className="flex items-center gap-2">
-                            <h1 className="text-lg xl:text-2xl font-extrabold uppercase tracking-[0.22em] text-[#C61196] dark:text-[#FFC400]">
+                            <h1 className="text-lg xl:text-2xl font-extrabold uppercase tracking-[0.22em] text-[#BE490C] dark:text-[#ACE25B]">
                               RINGKASAN EKSEKUTIF STOK OPNAME
                             </h1>
                             <InfoButton
@@ -2061,7 +2051,7 @@ export default function App() {
                               onOpen={setActiveInfoKey}
                             />
                           </div>
-                          <p className="text-[11px] text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5 tracking-wide">
+                          <p className="text-[11px] text-[#924D32] dark:text-[#BEB6AC] mt-0.5 tracking-wide">
                             {summary.locationName || summary.branchName
                               ? `${summary.locationName || summary.branchName} · `
                               : ''}
@@ -2073,7 +2063,7 @@ export default function App() {
                         {/* Right: Period Title, Monthly Summary Subtitle & Scope Pill Toggle */}
                         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3">
                           <div className="text-left lg:text-right">
-                            <div className="text-sm sm:text-base font-extrabold text-[#391042] dark:text-white leading-tight">
+                            <div className="text-sm sm:text-base font-extrabold text-[#451300] dark:text-white leading-tight">
                               {viewScope === 'month'
                                 ? formatMonthId(activeMonth)
                                 : viewScope === 'range'
@@ -2083,7 +2073,7 @@ export default function App() {
                                   )
                                 : formatDateId(activeDay)}
                             </div>
-                            <div className="text-[11px] font-medium text-[#7D4E85] dark:text-[#A8B9D3]">
+                            <div className="text-[11px] font-medium text-[#924D32] dark:text-[#BEB6AC]">
                               {viewScope === 'day'
                                 ? 'Ringkasan 1 Hari'
                                 : `${summary.activeDates.length} Hari Tersimpan`}
@@ -2091,7 +2081,7 @@ export default function App() {
                           </div>
 
                           <div className="flex flex-col items-end gap-1.5">
-                            <div className="inline-flex items-center rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-[#FAF5FC] dark:bg-[#0A162B] p-0.5">
+                            <div className="inline-flex items-center rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-[#FBF6F1] dark:bg-[#17120E] p-0.5">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -2101,7 +2091,7 @@ export default function App() {
                                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all min-h-[32px] whitespace-nowrap cursor-pointer ${
                                   viewScope === 'range'
                                     ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#391042] dark:text-slate-300 hover:text-[#C61196] dark:hover:text-white'
+                                    : 'text-[#451300] dark:text-slate-300 hover:text-[#BE490C] dark:hover:text-white'
                                 }`}
                               >
                                 <CalendarRange className="w-3.5 h-3.5 shrink-0" />
@@ -2116,7 +2106,7 @@ export default function App() {
                                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all min-h-[32px] whitespace-nowrap cursor-pointer ${
                                   viewScope === 'day'
                                     ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#391042] dark:text-slate-300 hover:text-[#C61196] dark:hover:text-white'
+                                    : 'text-[#451300] dark:text-slate-300 hover:text-[#BE490C] dark:hover:text-white'
                                 }`}
                               >
                                 <CalendarDays className="w-3.5 h-3.5 shrink-0" />
@@ -2137,7 +2127,7 @@ export default function App() {
                                       );
                                     }
                                   }}
-                                  className="p-1.5 rounded-full bg-white dark:bg-[#0F2244] border border-[#EBC7E9] dark:border-[#1F3763] text-[#391042] dark:text-slate-200 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                                  className="p-1.5 rounded-full bg-white dark:bg-[#241D18] border border-[#F8C8B6] dark:border-[#37302A] text-[#451300] dark:text-slate-200 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
                                 >
                                   <ChevronLeft className="w-3.5 h-3.5" />
                                 </button>
@@ -2147,7 +2137,7 @@ export default function App() {
                                   onChange={(e) =>
                                     setSelectedDay(e.target.value)
                                   }
-                                  className="px-2.5 py-1 text-xs font-bold rounded-full border border-[#EBC7E9] dark:border-[#1F3763] bg-white dark:bg-[#0F2244] text-[#391042] dark:text-slate-200 cursor-pointer"
+                                  className="px-2.5 py-1 text-xs font-bold rounded-full border border-[#F8C8B6] dark:border-[#37302A] bg-white dark:bg-[#241D18] text-[#451300] dark:text-slate-200 cursor-pointer"
                                 >
                                   {activeMonthDates
                                     .slice()
@@ -2177,7 +2167,7 @@ export default function App() {
                                       );
                                     }
                                   }}
-                                  className="p-1.5 rounded-full bg-white dark:bg-[#0F2244] border border-[#EBC7E9] dark:border-[#1F3763] text-[#391042] dark:text-slate-200 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                                  className="p-1.5 rounded-full bg-white dark:bg-[#241D18] border border-[#F8C8B6] dark:border-[#37302A] text-[#451300] dark:text-slate-200 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
                                 >
                                   <ChevronRight className="w-3.5 h-3.5" />
                                 </button>
@@ -2218,13 +2208,13 @@ export default function App() {
                           type="button"
                           delay={0.02}
                           onClick={() => setBerandaModal('neg')}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] hover:border-rose-400 dark:hover:border-rose-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
+                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-rose-400 dark:hover:border-rose-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
                         >
                           <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C61196] dark:text-[#FFC400]">
+                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
                               KEKURANGAN STOK
                             </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#391042] dark:text-white leading-tight">
+                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
                               - {formatRupiah(summary.totalNeg)}
                             </div>
                             <div className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1">
@@ -2235,7 +2225,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#EBC7E9] dark:border-amber-400/35 bg-[#FDF5FC] dark:bg-[#102344] flex items-center justify-center text-rose-600 dark:text-[#FFC400] shrink-0">
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-rose-600 dark:text-[#ACE25B] shrink-0">
                             <TrendingDown className="w-6 h-6 stroke-[1.8]" />
                           </div>
                         </MotionCardButton>
@@ -2245,13 +2235,13 @@ export default function App() {
                           type="button"
                           delay={0.04}
                           onClick={() => setBerandaModal('pos')}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] hover:border-emerald-400 dark:hover:border-emerald-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
+                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-emerald-400 dark:hover:border-emerald-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
                         >
                           <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C61196] dark:text-[#FFC400]">
+                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
                               KELEBIHAN STOK
                             </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#391042] dark:text-white leading-tight">
+                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
                               + {formatRupiah(summary.totalPos)}
                             </div>
                             <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -2262,7 +2252,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#EBC7E9] dark:border-amber-400/35 bg-[#FDF5FC] dark:bg-[#102344] flex items-center justify-center text-emerald-600 dark:text-[#FFC400] shrink-0">
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-emerald-600 dark:text-[#ACE25B] shrink-0">
                             <TrendingUp className="w-6 h-6 stroke-[1.8]" />
                           </div>
                         </MotionCardButton>
@@ -2272,13 +2262,13 @@ export default function App() {
                           type="button"
                           delay={0.06}
                           onClick={() => setBerandaModal('net')}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] hover:border-[#E0139C] dark:hover:border-amber-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
+                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-[#D65106] dark:hover:border-amber-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
                         >
                           <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C61196] dark:text-[#FFC400]">
+                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
                               HASIL GABUNGAN
                             </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#391042] dark:text-white leading-tight">
+                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
                               {summary.netTotal < -0.5
                                 ? `- ${formatRupiah(summary.netTotal)}`
                                 : summary.netTotal > 0.5
@@ -2303,7 +2293,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#EBC7E9] dark:border-amber-400/35 bg-[#FDF5FC] dark:bg-[#102344] flex items-center justify-center text-[#C61196] dark:text-[#FFC400] shrink-0">
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-[#BE490C] dark:text-[#ACE25B] shrink-0">
                             <Scale className="w-6 h-6 stroke-[1.8]" />
                           </div>
                         </MotionCardButton>
@@ -2317,13 +2307,13 @@ export default function App() {
                             setActiveTab('barang');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] hover:border-[#E0139C] dark:hover:border-amber-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
+                          className="group text-left rounded-2xl p-4 bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] hover:border-[#D65106] dark:hover:border-amber-400/70 flex items-center justify-between gap-3 transition-all shadow-xs cursor-pointer"
                         >
                           <div className="min-w-0 space-y-1">
-                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C61196] dark:text-[#FFC400]">
+                            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#BE490C] dark:text-[#ACE25B]">
                               AKURASI STOK PAS
                             </div>
-                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#391042] dark:text-white leading-tight">
+                            <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-[#451300] dark:text-white leading-tight">
                               {accuracyPct}%
                             </div>
                             <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -2335,7 +2325,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#EBC7E9] dark:border-amber-400/35 bg-[#FDF5FC] dark:bg-[#102344] flex items-center justify-center text-[#C61196] dark:text-[#FFC400] shrink-0">
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#F8C8B6] dark:border-amber-400/35 bg-[#FBF7F2] dark:bg-[#241E19] flex items-center justify-center text-[#BE490C] dark:text-[#ACE25B] shrink-0">
                             <ClipboardCheck className="w-6 h-6 stroke-[1.8]" />
                           </div>
                         </MotionCardButton>
@@ -2344,11 +2334,11 @@ export default function App() {
                       {/* ROW 2: KURANG VS LEBIH HARIAN (7 cols, Jelas & Mudah Dipahami) + RINCIAN PER KEPERLUAN (5 cols, Horizontal Bars + Indikasi) */}
                       <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
                         {/* Left (7 cols): KURANG VS LEBIH HARIAN — Diverging Atas (Hijau Lebih) & Bawah (Merah Kurang) + Kotak Info Tanggal */}
-                        <MotionSection className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-xs">
+                        <MotionSection className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-xs">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
                               <div className="flex items-center gap-2">
-                                <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#C61196] dark:text-[#FFC400]">
+                                <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#BE490C] dark:text-[#ACE25B]">
                                   GRAFIK KURANG VS LEBIH HARIAN
                                 </h2>
                                 <InfoButton
@@ -2356,7 +2346,7 @@ export default function App() {
                                   onOpen={setActiveInfoKey}
                                 />
                               </div>
-                              <p className="text-[11px] text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5">
+                              <p className="text-[11px] text-[#924D32] dark:text-[#BEB6AC] mt-0.5">
                                 Batang <strong className="text-emerald-600 dark:text-emerald-400">Hijau ke atas = Stok Lebih (+)</strong> · Batang <strong className="text-rose-600 dark:text-rose-400">Merah ke bawah = Stok Kurang (−)</strong>. Ketuk tanggal untuk lihat angkanya.
                               </p>
                             </div>
@@ -2375,12 +2365,12 @@ export default function App() {
 
                           {/* Kotak Rincian Tanggal yang Dipilih */}
                           {selectedDailyBar && (
-                            <div className="rounded-xl bg-[#FDF6FC] dark:bg-[#0E1E3A] border border-[#EBC7E9] dark:border-[#243F6E] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div className="rounded-xl bg-[#FCF8F3] dark:bg-[#1F1914] border border-[#F8C8B6] dark:border-[#3E3731] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                               <div className="flex items-center justify-between sm:justify-start gap-2.5">
-                                <div className="px-2.5 py-1 rounded-lg bg-[#E0139C] dark:bg-amber-400 text-white dark:text-slate-950 font-extrabold text-xs">
+                                <div className="px-2.5 py-1 rounded-lg bg-[#D65106] dark:bg-amber-400 text-white dark:text-slate-950 font-extrabold text-xs">
                                   {formatDateId(selectedDailyBar.date)}
                                 </div>
-                                <span className="text-xs font-semibold text-[#6E4877] dark:text-[#A8B9D3]">
+                                <span className="text-xs font-semibold text-[#814730] dark:text-[#BEB6AC]">
                                   {selectedDailyBar.diffCount} barang selisih ·{' '}
                                   {selectedDailyBar.pasCount} barang pas
                                 </span>
@@ -2414,7 +2404,7 @@ export default function App() {
                                   onClick={() =>
                                     handleOpenDayInHarian(selectedDailyBar.date)
                                   }
-                                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#162C52] border border-[#EBC7E9] dark:border-amber-400/40 font-sans font-extrabold text-[#C61196] dark:text-[#FFC400] hover:underline cursor-pointer"
+                                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#2D2620] border border-[#F8C8B6] dark:border-amber-400/40 font-sans font-extrabold text-[#BE490C] dark:text-[#ACE25B] hover:underline cursor-pointer"
                                 >
                                   Buka Barang →
                                 </button>
@@ -2429,7 +2419,7 @@ export default function App() {
                               <span className="text-emerald-600 dark:text-emerald-400">
                                 +{formatCompactRupiah(maxDailySideVal)}
                               </span>
-                              <span className="text-[#7D4E85] dark:text-[#A8B9D3]">
+                              <span className="text-[#924D32] dark:text-[#BEB6AC]">
                                 Rp 0
                               </span>
                               <span className="text-rose-600 dark:text-rose-400">
@@ -2473,8 +2463,8 @@ export default function App() {
                                       title={`${formatDateId(day.date)}: Lebih +${formatRupiah(day.posVal)} | Kurang -${formatRupiah(day.negVal)}`}
                                       className={`group flex-1 min-w-[26px] rounded-xl py-1.5 px-0.5 flex flex-col items-center transition-all cursor-pointer ${
                                         isSelected
-                                          ? 'bg-[#FCE8F8] dark:bg-amber-400/15 ring-2 ring-[#E0139C] dark:ring-amber-400'
-                                          : 'hover:bg-[#FDF5FC] dark:hover:bg-[#132548]/60'
+                                          ? 'bg-[#FEEAE2] dark:bg-amber-400/15 ring-2 ring-[#D65106] dark:ring-amber-400'
+                                          : 'hover:bg-[#FBF7F2] dark:hover:bg-[#26201B]/60'
                                       }`}
                                     >
                                       {/* Top Zone: Lebih (+) Green Bar growing UP from center line */}
@@ -2495,7 +2485,7 @@ export default function App() {
                                       </div>
 
                                       {/* Zero Line Divider */}
-                                      <div className="w-full h-[2px] bg-[#D9A7D6] dark:bg-[#2F4E85]" />
+                                      <div className="w-full h-[2px] bg-[#EAA88F] dark:bg-[#4C453F]" />
 
                                       {/* Bottom Zone: Kurang (-) Red Bar growing DOWN from center line */}
                                       <div className="h-[68px] w-full flex flex-col justify-start items-center">
@@ -2518,7 +2508,7 @@ export default function App() {
                                       <span
                                         className={`mt-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-extrabold tabular-nums ${
                                           isSelected
-                                            ? 'bg-[#E0139C] dark:bg-amber-400 text-white dark:text-slate-950'
+                                            ? 'bg-[#D65106] dark:bg-amber-400 text-white dark:text-slate-950'
                                             : dayNet < -0.5
                                             ? 'text-rose-700 dark:text-rose-300'
                                             : 'text-emerald-700 dark:text-emerald-300'
@@ -2534,7 +2524,7 @@ export default function App() {
                           </div>
 
                           {/* 3 Quick Insight Pills Footer */}
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[#F3E2F1] dark:border-[#1B3258] text-xs">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[#ECE7E2] dark:border-[#322B25] text-xs">
                             <button
                               type="button"
                               onClick={() => {
@@ -2578,8 +2568,8 @@ export default function App() {
                               </div>
                             </button>
 
-                            <div className="rounded-xl p-2.5 bg-[#FAF5FC] dark:bg-[#0E1E3A] border border-[#EBC7E9] dark:border-[#243F6E]">
-                              <div className="text-[10px] font-bold uppercase tracking-wider text-[#6E4877] dark:text-[#A8B9D3]">
+                            <div className="rounded-xl p-2.5 bg-[#FBF6F1] dark:bg-[#1F1914] border border-[#F8C8B6] dark:border-[#3E3731]">
+                              <div className="text-[10px] font-bold uppercase tracking-wider text-[#814730] dark:text-[#BEB6AC]">
                                 Rata-rata Per Hari ({chartDays.length} hr)
                               </div>
                               <div className="font-mono font-bold text-[11px] mt-0.5 tabular-nums flex items-center gap-2">
@@ -2596,25 +2586,25 @@ export default function App() {
                         </MotionSection>
 
                         {/* Right (5 cols): RINCIAN PER KEPERLUAN — Horizontal Bar Chart + Indikasi Penyebab (Bahan Makanan vs Kemasan vs Minuman vs Operasional) */}
-                        <MotionSection className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs">
+                        <MotionSection className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#C61196] dark:text-[#FFC400]">
+                              <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#BE490C] dark:text-[#ACE25B]">
                                 RINCIAN PER KEPERLUAN
                               </h2>
-                              <p className="text-[11px] text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5">
+                              <p className="text-[11px] text-[#924D32] dark:text-[#BEB6AC] mt-0.5">
                                 Deteksi cepat sumber selisih: bahan makanan (waste/porsi) vs kemasan (salah input/hilang).
                               </p>
                             </div>
 
-                            <div className="inline-flex items-center rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-[#FAF5FC] dark:bg-[#0A162B] p-0.5 shrink-0">
+                            <div className="inline-flex items-center rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-[#FBF6F1] dark:bg-[#17120E] p-0.5 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => setPurposeRankMode('neg')}
                                 className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer ${
                                   purposeRankMode === 'neg'
                                     ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#6E4877] dark:text-slate-400'
+                                    : 'text-[#814730] dark:text-slate-400'
                                 }`}
                               >
                                 Minus
@@ -2625,7 +2615,7 @@ export default function App() {
                                 className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer ${
                                   purposeRankMode === 'pos'
                                     ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#6E4877] dark:text-slate-400'
+                                    : 'text-[#814730] dark:text-slate-400'
                                 }`}
                               >
                                 Lebih
@@ -2668,7 +2658,7 @@ export default function App() {
                                       behavior: 'smooth',
                                     });
                                   }}
-                                  className="group w-full text-left rounded-xl border border-[#F0D5EE] hover:border-[#E0139C] dark:border-[#1E365F] dark:hover:border-amber-400/70 bg-[#FDF9FC] hover:bg-[#FDF2FA] dark:bg-[#0E1D38] dark:hover:bg-[#132648] p-3 space-y-2 transition-all cursor-pointer shadow-2xs"
+                                  className="group w-full text-left rounded-xl border border-[#FAD6C8] hover:border-[#D65106] dark:border-[#362F29] dark:hover:border-amber-400/70 bg-[#FDFAF6] hover:bg-[#F9F5F0] dark:bg-[#1E1813] dark:hover:bg-[#27201B] p-3 space-y-2 transition-all cursor-pointer shadow-2xs"
                                 >
                                   <div className="flex items-start justify-between gap-2">
                                     <div className="min-w-0">
@@ -2679,12 +2669,12 @@ export default function App() {
                                             backgroundColor: bucket.barColor,
                                           }}
                                         />
-                                        <span className="text-xs sm:text-sm font-extrabold text-[#391042] group-hover:text-[#C61196] dark:text-white dark:group-hover:text-amber-300 truncate">
+                                        <span className="text-xs sm:text-sm font-extrabold text-[#451300] group-hover:text-[#BE490C] dark:text-white dark:group-hover:text-amber-300 truncate">
                                           {bucket.title}
                                         </span>
-                                        <ChevronRight className="w-3.5 h-3.5 text-[#C61196] dark:text-amber-300 opacity-75 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                                        <ChevronRight className="w-3.5 h-3.5 text-[#BE490C] dark:text-amber-300 opacity-75 group-hover:translate-x-0.5 transition-transform shrink-0" />
                                       </div>
-                                      <div className="text-[11px] font-medium text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5">
+                                      <div className="text-[11px] font-medium text-[#924D32] dark:text-[#BEB6AC] mt-0.5">
                                         {purposeRankMode === 'neg'
                                           ? bucket.indicationNeg
                                           : bucket.indicationPos}
@@ -2703,14 +2693,14 @@ export default function App() {
                                           ? `-${formatRupiah(bucket.negVal)}`
                                           : `+${formatRupiah(bucket.posVal)}`}
                                       </div>
-                                      <div className="text-[10px] font-bold text-[#6E4877] dark:text-[#A8B9D3]">
+                                      <div className="text-[10px] font-bold text-[#814730] dark:text-[#BEB6AC]">
                                         {activeItems.length} barang ({pct}%)
                                       </div>
                                     </div>
                                   </div>
 
                                   {/* Horizontal Progress Bar */}
-                                  <div className="w-full h-2.5 rounded-full bg-[#F3E2F1] dark:bg-[#192D52] overflow-hidden">
+                                  <div className="w-full h-2.5 rounded-full bg-[#ECE7E2] dark:bg-[#2E2721] overflow-hidden">
                                     <div
                                       className="h-full rounded-full transition-all duration-300"
                                       style={{
@@ -2724,7 +2714,7 @@ export default function App() {
                             })}
                           </div>
 
-                          <div className="pt-2 border-t border-[#F3E2F1] dark:border-[#1B3258] flex items-center justify-between text-[11px] text-[#7D4E85] dark:text-[#A8B9D3]">
+                          <div className="pt-2 border-t border-[#ECE7E2] dark:border-[#322B25] flex items-center justify-between text-[11px] text-[#924D32] dark:text-[#BEB6AC]">
                             <span>Ketuk keperluan untuk buka halaman rinciannya</span>
                             <span className="font-mono font-bold">
                               4 Kelompok Keperluan
@@ -2736,9 +2726,9 @@ export default function App() {
                       {/* ROW 3: RINCIAN PER BAGIAN (5 cols) + BARANG PRIORITAS DICEK (7 cols) */}
                       <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
                         {/* Col 1 (5 cols): RINCIAN PER BAGIAN (Donut Ring Chart + Right Percentage Legend) */}
-                        <MotionSection className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] p-4 sm:p-5 flex flex-col justify-between shadow-xs">
+                        <MotionSection className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] p-4 sm:p-5 flex flex-col justify-between shadow-xs">
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#C61196] dark:text-[#FFC400]">
+                            <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#BE490C] dark:text-[#ACE25B]">
                               RINCIAN PER BAGIAN
                             </h2>
                             <InfoButton
@@ -2754,11 +2744,11 @@ export default function App() {
                                 className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center shadow-inner"
                                 style={{ background: conicGradientStr }}
                               >
-                                <div className="w-21 h-21 sm:w-24 sm:h-24 rounded-full bg-white dark:bg-[#0B172E] flex flex-col items-center justify-center text-center px-1.5 shadow-xs">
-                                  <span className="text-xs sm:text-sm font-black font-mono text-[#391042] dark:text-white tabular-nums leading-tight">
+                                <div className="w-21 h-21 sm:w-24 sm:h-24 rounded-full bg-white dark:bg-[#18130F] flex flex-col items-center justify-center text-center px-1.5 shadow-xs">
+                                  <span className="text-xs sm:text-sm font-black font-mono text-[#451300] dark:text-white tabular-nums leading-tight">
                                     -{formatCompactRupiah(summary.totalNeg)}
                                   </span>
-                                  <span className="text-[9px] font-semibold text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5">
+                                  <span className="text-[9px] font-semibold text-[#924D32] dark:text-[#BEB6AC] mt-0.5">
                                     Total Kurang
                                   </span>
                                 </div>
@@ -2786,11 +2776,11 @@ export default function App() {
                                       className="w-2.5 h-2.5 rounded-full shrink-0"
                                       style={{ backgroundColor: slice.color }}
                                     />
-                                    <span className="font-semibold text-[#391042] dark:text-slate-200 truncate">
+                                    <span className="font-semibold text-[#451300] dark:text-slate-200 truncate">
                                       {slice.category}
                                     </span>
                                   </span>
-                                  <span className="font-mono font-bold text-[#6E4877] dark:text-[#A8B9D3] tabular-nums shrink-0">
+                                  <span className="font-mono font-bold text-[#814730] dark:text-[#BEB6AC] tabular-nums shrink-0">
                                     {slice.pct}%
                                   </span>
                                 </button>
@@ -2798,7 +2788,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="pt-2 border-t border-[#F3E2F1] dark:border-[#1B3258] flex items-center justify-between text-[11px] text-[#7D4E85] dark:text-[#A8B9D3]">
+                          <div className="pt-2 border-t border-[#ECE7E2] dark:border-[#322B25] flex items-center justify-between text-[11px] text-[#924D32] dark:text-[#BEB6AC]">
                             <span>Ketuk bagian untuk filter harian</span>
                             <span className="font-mono font-bold">
                               {summary.categoryStats.length} Bagian
@@ -2807,24 +2797,24 @@ export default function App() {
                         </MotionSection>
 
                         {/* Col 2 (7 cols): BARANG PRIORITAS DICEK (5 Horizontal Progress Bars + View All Link) */}
-                        <MotionSection className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#0B172E] border border-[#EBC7E9] dark:border-[#243F6E] p-4 sm:p-5 flex flex-col justify-between shadow-xs">
+                        <MotionSection className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#18130F] border border-[#F8C8B6] dark:border-[#3E3731] p-4 sm:p-5 flex flex-col justify-between shadow-xs">
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div>
-                              <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#C61196] dark:text-[#FFC400] truncate">
+                              <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#BE490C] dark:text-[#ACE25B] truncate">
                                 BARANG PRIORITAS DICEK (TOP 5)
                               </h2>
-                              <p className="text-[11px] text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5">
+                              <p className="text-[11px] text-[#924D32] dark:text-[#BEB6AC] mt-0.5">
                                 5 barang dengan nilai selisih Rupiah terbesar pada periode ini.
                               </p>
                             </div>
-                            <div className="inline-flex items-center rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-[#FAF5FC] dark:bg-[#0A162B] p-0.5 shrink-0">
+                            <div className="inline-flex items-center rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-[#FBF6F1] dark:bg-[#17120E] p-0.5 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => setRankMode('neg')}
                                 className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer ${
                                   rankMode === 'neg'
                                     ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#6E4877] dark:text-slate-400'
+                                    : 'text-[#814730] dark:text-slate-400'
                                 }`}
                               >
                                 Minus
@@ -2835,7 +2825,7 @@ export default function App() {
                                 className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer ${
                                   rankMode === 'pos'
                                     ? 'wizzmie-pink-pill text-white'
-                                    : 'text-[#6E4877] dark:text-slate-400'
+                                    : 'text-[#814730] dark:text-slate-400'
                                 }`}
                               >
                                 Lebih
@@ -2844,7 +2834,7 @@ export default function App() {
                           </div>
 
                           {rankedItems.length === 0 ? (
-                            <p className="text-xs text-[#7D4E85] dark:text-[#A8B9D3] py-8 text-center">
+                            <p className="text-xs text-[#924D32] dark:text-[#BEB6AC] py-8 text-center">
                               Tidak ada barang selisih pada kategori ini.
                             </p>
                           ) : (
@@ -2865,10 +2855,10 @@ export default function App() {
                                     key={item.name}
                                     type="button"
                                     onClick={() => handlePickProduct(item.name)}
-                                    className="w-full grid grid-cols-12 items-center gap-2 text-left text-xs hover:bg-[#FDF5FC] dark:hover:bg-[#132548]/60 rounded-xl py-1.5 px-2 transition-colors cursor-pointer"
+                                    className="w-full grid grid-cols-12 items-center gap-2 text-left text-xs hover:bg-[#FBF7F2] dark:hover:bg-[#26201B]/60 rounded-xl py-1.5 px-2 transition-colors cursor-pointer"
                                   >
-                                    <span className="col-span-5 font-semibold text-[#391042] dark:text-slate-100 truncate flex items-center gap-2">
-                                      <span className="w-5 h-5 rounded-md bg-[#FDE4F7] dark:bg-amber-400/15 text-[#C61196] dark:text-amber-300 font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                                    <span className="col-span-5 font-semibold text-[#451300] dark:text-slate-100 truncate flex items-center gap-2">
+                                      <span className="w-5 h-5 rounded-md bg-[#FEE7DE] dark:bg-amber-400/15 text-[#BE490C] dark:text-amber-300 font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0">
                                         {idx + 1}
                                       </span>
                                       <span className="truncate">
@@ -2885,17 +2875,17 @@ export default function App() {
                                       {rankMode === 'neg' ? '-' : '+'}
                                       {formatRupiah(item.netVal)}
                                     </span>
-                                    <div className="col-span-3 h-2.5 rounded-full bg-[#F3E2F1] dark:bg-[#192D52] overflow-hidden">
+                                    <div className="col-span-3 h-2.5 rounded-full bg-[#ECE7E2] dark:bg-[#2E2721] overflow-hidden">
                                       <div
                                         className={`h-full rounded-full ${
                                           rankMode === 'neg'
-                                            ? 'bg-gradient-to-r from-[#FF35B8] to-[#C61196] dark:from-rose-500 dark:to-rose-400'
+                                            ? 'bg-gradient-to-r from-[#F96213] to-[#BE490C] dark:from-rose-500 dark:to-rose-400'
                                             : 'bg-gradient-to-r from-emerald-500 to-emerald-400'
                                         }`}
                                         style={{ width: `${sharePct}%` }}
                                       />
                                     </div>
-                                    <span className="col-span-1 font-mono text-[11px] font-bold text-right text-[#6E4877] dark:text-[#A8B9D3] tabular-nums">
+                                    <span className="col-span-1 font-mono text-[11px] font-bold text-right text-[#814730] dark:text-[#BEB6AC] tabular-nums">
                                       {sharePct}%
                                     </span>
                                   </button>
@@ -2904,8 +2894,8 @@ export default function App() {
                             </div>
                           )}
 
-                          <div className="pt-2 mt-1 border-t border-[#F3E2F1] dark:border-[#1B3258] flex items-center justify-between">
-                            <span className="text-[11px] text-[#7D4E85] dark:text-[#A8B9D3]">
+                          <div className="pt-2 mt-1 border-t border-[#ECE7E2] dark:border-[#322B25] flex items-center justify-between">
+                            <span className="text-[11px] text-[#924D32] dark:text-[#BEB6AC]">
                               Ketuk barang untuk lihat riwayat tanggalnya
                             </span>
                             <button
@@ -2917,7 +2907,7 @@ export default function App() {
                                   behavior: 'smooth',
                                 });
                               }}
-                              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C61196] dark:text-[#FFC400] hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#BE490C] dark:text-[#ACE25B] hover:underline cursor-pointer"
                             >
                               <span>
                                 Lihat Semua Barang ({totalUniqueProducts})
@@ -2971,10 +2961,10 @@ export default function App() {
                   {/* Top Row: Circular Pink Calendar Badge + SO DAILY ( 1 - 19 November 2026 ) + Info Button */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FDE4F7] dark:bg-[#231438] border border-[#F5C5EC] dark:border-[#6A2363] flex items-center justify-center shrink-0">
-                        <CalendarDays className="w-4 h-4 sm:w-5 sm:h-5 text-[#6A1064] dark:text-[#FF55C8]" />
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FEE7DE] dark:bg-[#360F01] border border-[#FEC9B4] dark:border-[#752901] flex items-center justify-center shrink-0">
+                        <CalendarDays className="w-4 h-4 sm:w-5 sm:h-5 text-[#6F2500] dark:text-[#FC753A]" />
                       </div>
-                      <h1 className="text-[15px] sm:text-xl font-extrabold tracking-tight text-[#391042] dark:text-white leading-snug">
+                      <h1 className="text-[15px] sm:text-xl font-extrabold tracking-tight text-[#451300] dark:text-white leading-snug">
                         <GsapWordTitle
                           text={`SO DAILY ( ${
                             viewScope === 'range'
@@ -2995,7 +2985,7 @@ export default function App() {
                       onClick={() => setActiveInfoKey('harian')}
                       aria-label="Info penjelasan SO Daily"
                       title="Penjelasan singkat bagian ini"
-                      className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-[1.5px] border-[#6E1269] dark:border-[#FF55C8] text-[#6E1269] dark:text-[#FF55C8] hover:bg-[#FDE4F7]/60 dark:hover:bg-[#FF55C8]/15 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-[1.5px] border-[#732700] dark:border-[#FC753A] text-[#732700] dark:text-[#FC753A] hover:bg-[#FEE7DE]/60 dark:hover:bg-[#FC753A]/15 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                     >
                       <span className="font-serif font-bold text-xs sm:text-sm leading-none">
                         i
@@ -3005,7 +2995,7 @@ export default function App() {
 
                   {/* Second Row: Right-aligned Pill Toggle (Rentang Tanggal / Cek 1 Hari) */}
                   <div className="flex flex-col items-end gap-2">
-                    <div className="inline-flex items-center rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-white dark:bg-[#0A162B] p-0.5 shadow-xs">
+                    <div className="inline-flex items-center rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] p-0.5 shadow-xs">
                       <button
                         type="button"
                         onClick={() => {
@@ -3015,7 +3005,7 @@ export default function App() {
                         className={`flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold rounded-full transition-all min-h-[40px] whitespace-nowrap cursor-pointer ${
                           viewScope === 'range'
                             ? 'wizzmie-pink-pill text-white'
-                            : 'text-[#391042] dark:text-slate-300 hover:text-[#B80D84] dark:hover:text-white'
+                            : 'text-[#451300] dark:text-slate-300 hover:text-[#B04207] dark:hover:text-white'
                         }`}
                       >
                         <CalendarRange className="w-4 h-4 shrink-0" />
@@ -3030,14 +3020,14 @@ export default function App() {
                         className={`flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold rounded-full transition-all min-h-[40px] whitespace-nowrap cursor-pointer ${
                           viewScope === 'day'
                             ? 'wizzmie-pink-pill text-white'
-                            : 'text-[#391042] dark:text-slate-300 hover:text-[#B80D84] dark:hover:text-white'
+                            : 'text-[#451300] dark:text-slate-300 hover:text-[#B04207] dark:hover:text-white'
                         }`}
                       >
                         <CalendarDays
                           className={`w-4 h-4 shrink-0 ${
                             viewScope === 'day'
                               ? 'text-white'
-                              : 'text-[#6E1269] dark:text-[#FF55C8]'
+                              : 'text-[#732700] dark:text-[#FC753A]'
                           }`}
                         />
                         <span>Cek 1 Hari</span>
@@ -3049,7 +3039,7 @@ export default function App() {
                         aria-label="Pilih tanggal di Harian"
                         value={activeDay}
                         onChange={(e) => setSelectedDay(e.target.value)}
-                        className="px-4 py-2 text-xs sm:text-sm font-bold rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-white dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 min-h-[38px] cursor-pointer"
+                        className="px-4 py-2 text-xs sm:text-sm font-bold rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] text-[#451300] dark:text-slate-100 min-h-[38px] cursor-pointer"
                       >
                         {activeMonthDates
                           .slice()
@@ -3065,21 +3055,21 @@ export default function App() {
 
                   {/* Third Row: Full-width Rounded Pill Search Input with Clear (X) Button */}
                   <div className="relative">
-                    <Search className="w-5 h-5 text-[#5D1359] dark:text-[#FF7AD2] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
+                    <Search className="w-5 h-5 text-[#632100] dark:text-[#FE8F63] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
                     <input
                       type="text"
                       value={dailySearch}
                       onChange={(e) => setDailySearch(e.target.value)}
                       placeholder="Cari nama barang atau kode"
                       autoComplete="off"
-                      className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-full border border-[#E5CEEC] dark:border-[#233F6D] bg-[#FAF5FC] dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 placeholder:text-[#9A77A3] dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E0139C] min-h-[48px]"
+                      className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-full border border-[#F4CEBF] dark:border-[#3E3731] bg-[#FBF6F1] dark:bg-[#17120E] text-[#451300] dark:text-slate-100 placeholder:text-[#AD7661] dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D65106] min-h-[48px]"
                     />
                     {dailySearch && (
                       <button
                         type="button"
                         onClick={() => setDailySearch('')}
                         aria-label="Bersihkan pencarian"
-                        className="w-7 h-7 rounded-full bg-[#EAD4F0] hover:bg-[#DFBEE8] dark:bg-[#1C3259] dark:hover:bg-[#274477] text-[#4C1048] dark:text-slate-200 flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 transition-opacity cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-[#F8D4C6] hover:bg-[#F3BEA9] dark:bg-[#322B26] dark:hover:bg-[#433C36] text-[#521900] dark:text-slate-200 flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 transition-opacity cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5 stroke-[2.5]" />
                       </button>
@@ -3087,7 +3077,7 @@ export default function App() {
                   </div>
 
                   {/* Fourth Row: 5-Column Segmented Pill Filter Bar (Semua, Selisih, Minus, Lebih, Pas) */}
-                  <div className="grid grid-cols-5 items-center rounded-full border border-[#E5CEEC] dark:border-[#233F6D] bg-white dark:bg-[#0A162B] p-0.5 overflow-hidden shadow-xs">
+                  <div className="grid grid-cols-5 items-center rounded-full border border-[#F4CEBF] dark:border-[#3E3731] bg-white dark:bg-[#17120E] p-0.5 overflow-hidden shadow-xs">
                     {(
                       [
                         { id: 'all', label: 'Semua' },
@@ -3106,15 +3096,15 @@ export default function App() {
                           className={`relative flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-1.5 sm:px-3 text-xs sm:text-base font-bold transition-all min-h-[44px] sm:min-h-[48px] whitespace-nowrap cursor-pointer ${
                             isActive
                               ? 'wizzmie-pink-pill rounded-full text-white z-10'
-                              : `text-[#391042] dark:text-slate-200 hover:text-[#C61196] dark:hover:text-white ${
+                              : `text-[#451300] dark:text-slate-200 hover:text-[#BE490C] dark:hover:text-white ${
                                   idx > 0
-                                    ? 'border-l border-[#EFE0F3] dark:border-[#1B3258]'
+                                    ? 'border-l border-[#F9E0D7] dark:border-[#322B25]'
                                     : ''
                                 }`
                           }`}
                         >
                           {isActive && (
-                            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white text-[#C61196] flex items-center justify-center shrink-0 shadow-xs">
+                            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white text-[#BE490C] flex items-center justify-center shrink-0 shadow-xs">
                               <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
                             </span>
                           )}
@@ -3127,12 +3117,12 @@ export default function App() {
                   {/* Fifth Row: 2-Column Equal-Width Rounded Pill Dropdowns (Semua Bagian & Semua Keperluan) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="relative">
-                      <LayoutGrid className="w-5 h-5 text-[#6E1269] dark:text-[#FF55C8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <LayoutGrid className="w-5 h-5 text-[#732700] dark:text-[#FC753A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         aria-label="Filter bagian"
                         value={categoryFilter}
                         onChange={(e) => setCategoryFilter(e.target.value)}
-                        className="w-full appearance-none pl-12 pr-10 py-3 text-sm sm:text-base font-bold rounded-full border border-[#EBC7E9] dark:border-[#233F6D] bg-white dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E0139C] min-h-[48px] cursor-pointer"
+                        className="w-full appearance-none pl-12 pr-10 py-3 text-sm sm:text-base font-bold rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] text-[#451300] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#D65106] min-h-[48px] cursor-pointer"
                       >
                         <option value="ALL">Semua Bagian</option>
                         {summary.categoryStats.map((cat) => (
@@ -3141,16 +3131,16 @@ export default function App() {
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-5 h-5 text-[#391042] dark:text-slate-300 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
+                      <ChevronDown className="w-5 h-5 text-[#451300] dark:text-slate-300 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
                     </div>
 
                     <div className="relative">
-                      <Layers className="w-5 h-5 text-[#6E1269] dark:text-[#FF55C8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Layers className="w-5 h-5 text-[#732700] dark:text-[#FC753A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         aria-label="Filter keperluan"
                         value={purposeFilter}
                         onChange={(e) => setPurposeFilter(e.target.value)}
-                        className="w-full appearance-none pl-12 pr-10 py-3 text-sm sm:text-base font-bold rounded-full border border-[#EBC7E9] dark:border-[#233F6D] bg-white dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E0139C] min-h-[48px] cursor-pointer"
+                        className="w-full appearance-none pl-12 pr-10 py-3 text-sm sm:text-base font-bold rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] text-[#451300] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#D65106] min-h-[48px] cursor-pointer"
                       >
                         <option value="ALL">Semua Keperluan</option>
                         {summary.allPurposes.map((p) => (
@@ -3159,7 +3149,7 @@ export default function App() {
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-5 h-5 text-[#391042] dark:text-slate-300 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
+                      <ChevronDown className="w-5 h-5 text-[#451300] dark:text-slate-300 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
                     </div>
                   </div>
 
@@ -3269,7 +3259,7 @@ export default function App() {
                           {/* DateSummaryCard */}
                           <MotionCard
                             hoverLift={!isOpen}
-                            className="bg-white dark:bg-[#102344] border border-[#EBC7E9] dark:border-[#203F70] rounded-2xl shadow-md overflow-hidden"
+                            className="bg-white dark:bg-[#241E19] border border-[#F8C8B6] dark:border-[#3E3731] rounded-2xl shadow-md overflow-hidden"
                           >
                             <button
                               type="button"
@@ -3279,25 +3269,25 @@ export default function App() {
                                   [day.date]: !(prev[day.date] ?? dayIndex === 0),
                                 }))
                               }
-                              className="w-full p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-[#FDF5FC] dark:hover:bg-[#17315B]/40 transition-colors cursor-pointer"
+                              className="w-full p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-[#FBF7F2] dark:hover:bg-[#312A25]/40 transition-colors cursor-pointer"
                             >
                               {/* Left: Calendar & Date Overview */}
                               <div className="flex items-start space-x-2.5">
-                                <div className="w-9 h-9 rounded-full bg-[#FDE4F7] dark:bg-[#FFC400]/10 flex items-center justify-center shrink-0 border border-[#F5C5EC] dark:border-[#FFC400]/30 mt-0.5">
-                                  <CalendarDays className="w-4 h-4 text-[#6E1269] dark:text-[#FFC400]" />
+                                <div className="w-9 h-9 rounded-full bg-[#FEE7DE] dark:bg-[#ACE25B]/10 flex items-center justify-center shrink-0 border border-[#FEC9B4] dark:border-[#ACE25B]/30 mt-0.5">
+                                  <CalendarDays className="w-4 h-4 text-[#732700] dark:text-[#ACE25B]" />
                                 </div>
                                 <div>
                                   <div className="flex items-center gap-1.5">
-                                    <h2 className="text-[15px] sm:text-base font-bold text-[#391042] dark:text-[#F4F7FF] leading-snug">
+                                    <h2 className="text-[15px] sm:text-base font-bold text-[#451300] dark:text-[#FBF6F1] leading-snug">
                                       {formatDateId(day.date)}
                                     </h2>
                                     <ChevronDown
-                                      className={`w-4 h-4 text-[#7D4E85] dark:text-[#A8B9D3] transition-transform duration-200 ${
+                                      className={`w-4 h-4 text-[#924D32] dark:text-[#BEB6AC] transition-transform duration-200 ${
                                         isOpen ? 'rotate-180' : ''
                                       }`}
                                     />
                                   </div>
-                                  <p className="text-[11px] text-[#7D4E85] dark:text-[#A8B9D3] tracking-tight mt-0.5 tabular-nums">
+                                  <p className="text-[11px] text-[#924D32] dark:text-[#BEB6AC] tracking-tight mt-0.5 tabular-nums">
                                     {day.totalCount} baris ({day.diffCount} selisih ·{' '}
                                     {day.pasCount} pas)
                                   </p>
@@ -3305,25 +3295,25 @@ export default function App() {
                               </div>
 
                               {/* Right: Summary Metrics */}
-                              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F3DFEE] dark:border-[#203F70]/60 tabular-nums">
-                                <div className="sm:border-l sm:border-[#F0D5EC] dark:sm:border-[#203F70] sm:pl-3">
-                                  <span className="block text-[10px] text-[#7D4E85] dark:text-[#A8B9D3]">
+                              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E9E5E0] dark:border-[#3E3731]/60 tabular-nums">
+                                <div className="sm:border-l sm:border-[#F9D6C9] dark:sm:border-[#3E3731] sm:pl-3">
+                                  <span className="block text-[10px] text-[#924D32] dark:text-[#BEB6AC]">
                                     Minus
                                   </span>
                                   <span className="text-xs sm:text-[13px] font-bold text-rose-600 dark:text-[#FF5B62]">
                                     - {formatCompactRupiah(day.negVal)}
                                   </span>
                                 </div>
-                                <div className="border-l border-[#F0D5EC] dark:border-[#203F70] pl-2.5 sm:pl-3">
-                                  <span className="block text-[10px] text-[#7D4E85] dark:text-[#A8B9D3]">
+                                <div className="border-l border-[#F9D6C9] dark:border-[#3E3731] pl-2.5 sm:pl-3">
+                                  <span className="block text-[10px] text-[#924D32] dark:text-[#BEB6AC]">
                                     Lebih
                                   </span>
                                   <span className="text-xs sm:text-[13px] font-bold text-emerald-600 dark:text-[#16D6A0]">
                                     + {formatCompactRupiah(day.posVal)}
                                   </span>
                                 </div>
-                                <div className="border-l border-[#F0D5EC] dark:border-[#203F70] pl-2.5 sm:pl-3">
-                                  <span className="block text-[10px] text-[#7D4E85] dark:text-[#A8B9D3]">
+                                <div className="border-l border-[#F9D6C9] dark:border-[#3E3731] pl-2.5 sm:pl-3">
+                                  <span className="block text-[10px] text-[#924D32] dark:text-[#BEB6AC]">
                                     Hasil Hari Itu
                                   </span>
                                   <span
@@ -3332,7 +3322,7 @@ export default function App() {
                                         ? 'text-rose-600 dark:text-[#FF5B62]'
                                         : dayNet > 0.5
                                         ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                        : 'text-[#6E4877] dark:text-[#A8B9D3]'
+                                        : 'text-[#814730] dark:text-[#BEB6AC]'
                                     }`}
                                   >
                                     {dayNet < -0.5
@@ -3350,7 +3340,7 @@ export default function App() {
                           {isOpen && (
                             <div className="space-y-2.5">
                               {rows.length === 0 ? (
-                                <div className="bg-white dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-xl p-4 text-center text-sm text-slate-500 dark:text-[#A8B9D3]">
+                                <div className="bg-white dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-xl p-4 text-center text-sm text-slate-500 dark:text-[#BEB6AC]">
                                   Tidak ada barang yang cocok dengan filter di tanggal ini.
                                 </div>
                               ) : (
@@ -3394,14 +3384,14 @@ export default function App() {
                 <MotionSection className="surface-3d rounded-[32px] p-5 sm:p-7 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FDE4F7] dark:bg-[#231438] border border-[#F5C5EC] dark:border-[#6A2363] flex items-center justify-center shrink-0">
-                        <PackageSearch className="w-4 h-4 sm:w-5 sm:h-5 text-[#6A1064] dark:text-[#FF55C8]" />
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FEE7DE] dark:bg-[#360F01] border border-[#FEC9B4] dark:border-[#752901] flex items-center justify-center shrink-0">
+                        <PackageSearch className="w-4 h-4 sm:w-5 sm:h-5 text-[#6F2500] dark:text-[#FC753A]" />
                       </div>
                       <div>
-                        <h1 className="text-[15px] sm:text-xl font-extrabold tracking-tight text-[#391042] dark:text-white leading-snug">
+                        <h1 className="text-[15px] sm:text-xl font-extrabold tracking-tight text-[#451300] dark:text-white leading-snug">
                           <GsapWordTitle text="Cek Kondisi & Riwayat Barang" />
                         </h1>
-                        <p className="text-[11px] sm:text-xs text-[#7D4E85] dark:text-slate-400">
+                        <p className="text-[11px] sm:text-xs text-[#924D32] dark:text-slate-400">
                           {viewScope === 'month'
                             ? `Periode: ${formatMonthId(activeMonth)} (sebulan penuh)`
                             : viewScope === 'range'
@@ -3419,7 +3409,7 @@ export default function App() {
                       onClick={() => setActiveInfoKey('cekBarang')}
                       aria-label="Info penjelasan Cek Barang"
                       title="Penjelasan singkat bagian ini"
-                      className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-[1.5px] border-[#6E1269] dark:border-[#FF55C8] text-[#6E1269] dark:text-[#FF55C8] hover:bg-[#FDE4F7]/60 dark:hover:bg-[#FF55C8]/15 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-[1.5px] border-[#732700] dark:border-[#FC753A] text-[#732700] dark:text-[#FC753A] hover:bg-[#FEE7DE]/60 dark:hover:bg-[#FC753A]/15 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                     >
                       <span className="font-serif font-bold text-xs sm:text-sm leading-none">
                         i
@@ -3428,7 +3418,7 @@ export default function App() {
                   </div>
 
                   <div className="flex flex-col items-end gap-2">
-                    <div className="inline-flex items-center rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-white dark:bg-[#0A162B] p-0.5 shadow-xs">
+                    <div className="inline-flex items-center rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] p-0.5 shadow-xs">
                       <button
                         type="button"
                         onClick={() => {
@@ -3438,7 +3428,7 @@ export default function App() {
                         className={`flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold rounded-full transition-all min-h-[40px] whitespace-nowrap cursor-pointer ${
                           viewScope === 'range'
                             ? 'wizzmie-pink-pill text-white'
-                            : 'text-[#391042] dark:text-slate-300 hover:text-[#B80D84] dark:hover:text-white'
+                            : 'text-[#451300] dark:text-slate-300 hover:text-[#B04207] dark:hover:text-white'
                         }`}
                       >
                         <CalendarRange className="w-4 h-4 shrink-0" />
@@ -3453,7 +3443,7 @@ export default function App() {
                         className={`flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold rounded-full transition-all min-h-[40px] whitespace-nowrap cursor-pointer ${
                           viewScope === 'day'
                             ? 'wizzmie-pink-pill text-white'
-                            : 'text-[#391042] dark:text-slate-300 hover:text-[#B80D84] dark:hover:text-white'
+                            : 'text-[#451300] dark:text-slate-300 hover:text-[#B04207] dark:hover:text-white'
                         }`}
                       >
                         <CalendarDays className="w-4 h-4 shrink-0" />
@@ -3466,7 +3456,7 @@ export default function App() {
                         aria-label="Pilih tanggal di Cek Barang"
                         value={activeDay}
                         onChange={(e) => setSelectedDay(e.target.value)}
-                        className="px-4 py-2 text-xs sm:text-sm font-bold rounded-full border border-[#EBC7E9] dark:border-[#243F6E] bg-white dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 min-h-[38px]"
+                        className="px-4 py-2 text-xs sm:text-sm font-bold rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] text-[#451300] dark:text-slate-100 min-h-[38px]"
                       >
                         {activeMonthDates
                           .slice()
@@ -3481,7 +3471,7 @@ export default function App() {
                   </div>
 
                   <div className="relative">
-                    <Search className="w-5 h-5 text-[#5D1359] dark:text-[#FF7AD2] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
+                    <Search className="w-5 h-5 text-[#632100] dark:text-[#FE8F63] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
                     <input
                       type="text"
                       value={searchQuery}
@@ -3491,7 +3481,7 @@ export default function App() {
                       }}
                       placeholder="Cari nama barang atau kode"
                       autoComplete="off"
-                      className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-full border border-[#E5CEEC] dark:border-[#233F6D] bg-[#FAF5FC] dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 placeholder:text-[#9A77A3] dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E0139C] min-h-[48px]"
+                      className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-full border border-[#F4CEBF] dark:border-[#3E3731] bg-[#FBF6F1] dark:bg-[#17120E] text-[#451300] dark:text-slate-100 placeholder:text-[#AD7661] dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D65106] min-h-[48px]"
                     />
                     {searchQuery && (
                       <button
@@ -3501,7 +3491,7 @@ export default function App() {
                           setSelectedProduct('');
                         }}
                         aria-label="Bersihkan pencarian barang"
-                        className="w-7 h-7 rounded-full bg-[#EAD4F0] hover:bg-[#DFBEE8] dark:bg-[#1C3259] dark:hover:bg-[#274477] text-[#4C1048] dark:text-slate-200 flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 transition-opacity cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-[#F8D4C6] hover:bg-[#F3BEA9] dark:bg-[#322B26] dark:hover:bg-[#433C36] text-[#521900] dark:text-slate-200 flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 transition-opacity cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5 stroke-[2.5]" />
                       </button>
@@ -3509,7 +3499,7 @@ export default function App() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                    <div className="sm:col-span-8 grid grid-cols-4 items-center rounded-full border border-[#E5CEEC] dark:border-[#233F6D] bg-white dark:bg-[#0A162B] p-0.5 overflow-hidden shadow-xs">
+                    <div className="sm:col-span-8 grid grid-cols-4 items-center rounded-full border border-[#F4CEBF] dark:border-[#3E3731] bg-white dark:bg-[#17120E] p-0.5 overflow-hidden shadow-xs">
                       {(
                         [
                           { id: 'all', label: 'Semua' },
@@ -3527,15 +3517,15 @@ export default function App() {
                             className={`relative flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs sm:text-sm font-bold transition-all min-h-[42px] whitespace-nowrap cursor-pointer ${
                               isActive
                                 ? 'wizzmie-pink-pill rounded-full text-white z-10'
-                                : `text-[#391042] dark:text-slate-200 hover:text-[#C61196] dark:hover:text-white ${
+                                : `text-[#451300] dark:text-slate-200 hover:text-[#BE490C] dark:hover:text-white ${
                                     idx > 0
-                                      ? 'border-l border-[#EFE0F3] dark:border-[#1B3258]'
+                                      ? 'border-l border-[#F9E0D7] dark:border-[#322B25]'
                                       : ''
                                   }`
                             }`}
                           >
                             {isActive && (
-                              <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white text-[#C61196] flex items-center justify-center shrink-0 shadow-xs">
+                              <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white text-[#BE490C] flex items-center justify-center shrink-0 shadow-xs">
                                 <Check className="w-3 h-3 stroke-[3]" />
                               </span>
                             )}
@@ -3547,12 +3537,12 @@ export default function App() {
 
                     {summary.categoryStats.length > 0 && (
                       <div className="sm:col-span-4 relative">
-                        <LayoutGrid className="w-4 h-4 text-[#6E1269] dark:text-[#FF55C8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <LayoutGrid className="w-4 h-4 text-[#732700] dark:text-[#FC753A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <select
                           aria-label="Filter bagian di Cek Barang"
                           value={productCategoryFilter}
                           onChange={(e) => setProductCategoryFilter(e.target.value)}
-                          className="w-full appearance-none pl-10 pr-9 py-2.5 text-xs sm:text-sm font-bold rounded-full border border-[#EBC7E9] dark:border-[#233F6D] bg-white dark:bg-[#0A162B] text-[#391042] dark:text-slate-100 min-h-[44px] cursor-pointer"
+                          className="w-full appearance-none pl-10 pr-9 py-2.5 text-xs sm:text-sm font-bold rounded-full border border-[#F8C8B6] dark:border-[#3E3731] bg-white dark:bg-[#17120E] text-[#451300] dark:text-slate-100 min-h-[44px] cursor-pointer"
                         >
                           <option value="ALL">Semua Bagian</option>
                           {summary.categoryStats.map((cat) => (
@@ -3561,7 +3551,7 @@ export default function App() {
                             </option>
                           ))}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-[#391042] dark:text-slate-300 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
+                        <ChevronDown className="w-4 h-4 text-[#451300] dark:text-slate-300 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.25]" />
                       </div>
                     )}
                   </div>
@@ -3569,9 +3559,9 @@ export default function App() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                   {/* Left Column: Matching Products List (Reference Card Style) */}
-                  <MotionSection className="lg:col-span-5 bg-white dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-2xl p-3.5 sm:p-4 shadow-md">
+                  <MotionSection className="lg:col-span-5 bg-white dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-2xl p-3.5 sm:p-4 shadow-md">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <h2 className="text-sm font-bold text-slate-900 dark:text-[#F4F7FF] tabular-nums">
+                      <h2 className="text-sm font-bold text-slate-900 dark:text-[#FBF6F1] tabular-nums">
                         <GsapWordTitle
                           text={
                             searchQuery.trim()
@@ -3586,13 +3576,13 @@ export default function App() {
                           }
                         />
                       </h2>
-                      <span className="text-[11px] text-slate-500 dark:text-[#A8B9D3]">
+                      <span className="text-[11px] text-slate-500 dark:text-[#BEB6AC]">
                         Ketuk untuk detail
                       </span>
                     </div>
 
                     {matchingProducts.length === 0 ? (
-                      <p className="text-sm text-slate-500 dark:text-[#A8B9D3] py-6 text-center">
+                      <p className="text-sm text-slate-500 dark:text-[#BEB6AC] py-6 text-center">
                         Barang tidak ditemukan pada periode ini.
                       </p>
                     ) : (
@@ -3632,16 +3622,16 @@ export default function App() {
                               }}
                               className={`w-full p-3 text-left rounded-xl border transition-all cursor-pointer ${
                                 isPicked
-                                  ? 'bg-amber-50/90 dark:bg-[#17315B] border-amber-400 dark:border-[#FFC400]'
-                                  : 'bg-slate-50/70 dark:bg-[#0c1b35] border-slate-200/80 dark:border-[#203F70]/70 hover:border-amber-400/60 dark:hover:border-[#83B9FF]/50'
+                                  ? 'bg-amber-50/90 dark:bg-[#312A25] border-amber-400 dark:border-[#ACE25B]'
+                                  : 'bg-slate-50/70 dark:bg-[#1C1611] border-slate-200/80 dark:border-[#3E3731]/70 hover:border-amber-400/60 dark:hover:border-[#C2B4A1]/50'
                               }`}
                             >
                               <div className="flex justify-between items-start gap-2">
                                 <div className="min-w-0 pr-1">
-                                  <div className="text-sm font-bold text-slate-900 dark:text-[#F4F7FF] leading-snug truncate">
+                                  <div className="text-sm font-bold text-slate-900 dark:text-[#FBF6F1] leading-snug truncate">
                                     {name}
                                   </div>
-                                  <div className="text-[10px] text-slate-500 dark:text-[#A8B9D3] mt-0.5 truncate">
+                                  <div className="text-[10px] text-slate-500 dark:text-[#BEB6AC] mt-0.5 truncate">
                                     {stat.code ? `Kode: ${stat.code} · ` : ''}
                                     {stat.category}
                                     {stat.subcategory &&
@@ -3658,8 +3648,8 @@ export default function App() {
                                         netState === 'neg'
                                           ? 'bg-rose-500 dark:bg-[#FF5B62] text-white'
                                           : netState === 'pos'
-                                          ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#061329]'
-                                          : 'bg-slate-200 dark:bg-[#17315B] text-slate-700 dark:text-[#A8B9D3]'
+                                          ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#140F0B]'
+                                          : 'bg-slate-200 dark:bg-[#312A25] text-slate-700 dark:text-[#BEB6AC]'
                                       }`}
                                     >
                                       {netState === 'neg'
@@ -3674,7 +3664,7 @@ export default function App() {
                                           ? 'text-rose-600 dark:text-[#FF5B62]'
                                           : netState === 'pos'
                                           ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                          : 'text-slate-500 dark:text-[#A8B9D3]'
+                                          : 'text-slate-500 dark:text-[#BEB6AC]'
                                       }`}
                                     >
                                       {cleanQtyText}
@@ -3686,7 +3676,7 @@ export default function App() {
                                         ? 'text-rose-600 dark:text-[#FF5B62]'
                                         : netState === 'pos'
                                         ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                        : 'text-slate-500 dark:text-[#A8B9D3]'
+                                        : 'text-slate-500 dark:text-[#BEB6AC]'
                                     }`}
                                   >
                                     {netState === 'neg'
@@ -3710,20 +3700,20 @@ export default function App() {
                     className="lg:col-span-7 space-y-3"
                   >
                     {!selectedProductStat ? (
-                      <div className="bg-white dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-[#A8B9D3]">
+                      <div className="bg-white dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-[#BEB6AC]">
                         Ketuk salah satu barang di sebelah kiri untuk melihat kode barang, harga satuan, jumlah kemasan, dan riwayat tanggalnya.
                       </div>
                     ) : (
                       <>
                         {/* Product Summary Card (Reference DateSummaryCard / ItemCard Header Style) */}
-                        <MotionSection className="bg-white dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-2xl overflow-hidden shadow-md">
+                        <MotionSection className="bg-white dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-2xl overflow-hidden shadow-md">
                           <div className="p-3.5 sm:p-4 space-y-3">
                             <div className="flex justify-between items-start gap-3">
                               <div className="min-w-0">
-                                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F4F7FF] leading-snug">
+                                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#FBF6F1] leading-snug">
                                   <GsapWordTitle text={selectedProductStat.name} />
                                 </h2>
-                                <span className="block text-[11px] text-slate-500 dark:text-[#A8B9D3] mt-0.5">
+                                <span className="block text-[11px] text-slate-500 dark:text-[#BEB6AC] mt-0.5">
                                   {selectedProductStat.code
                                     ? `Kode: ${selectedProductStat.code} · `
                                     : ''}
@@ -3758,8 +3748,8 @@ export default function App() {
                                           netState === 'neg'
                                             ? 'bg-rose-500 dark:bg-[#FF5B62] text-white'
                                             : netState === 'pos'
-                                            ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#061329]'
-                                            : 'bg-slate-200 dark:bg-[#17315B] text-slate-700 dark:text-[#A8B9D3]'
+                                            ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#140F0B]'
+                                            : 'bg-slate-200 dark:bg-[#312A25] text-slate-700 dark:text-[#BEB6AC]'
                                         }`}
                                       >
                                         {netState === 'neg'
@@ -3774,7 +3764,7 @@ export default function App() {
                                             ? 'text-rose-600 dark:text-[#FF5B62]'
                                             : netState === 'pos'
                                             ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                            : 'text-slate-500 dark:text-[#A8B9D3]'
+                                            : 'text-slate-500 dark:text-[#BEB6AC]'
                                         }`}
                                       >
                                         {netQtyLabel}
@@ -3786,7 +3776,7 @@ export default function App() {
                                           ? 'text-rose-600 dark:text-[#FF5B62]'
                                           : netState === 'pos'
                                           ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                          : 'text-slate-500 dark:text-[#A8B9D3]'
+                                          : 'text-slate-500 dark:text-[#BEB6AC]'
                                       }`}
                                     >
                                       {netState === 'neg'
@@ -3801,9 +3791,9 @@ export default function App() {
                             </div>
 
                             {/* Side-by-Side Period Summary Box */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 dark:bg-[#0c1b35] p-3 rounded-xl border border-slate-200/80 dark:border-[#203F70]/60 text-xs tabular-nums">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 dark:bg-[#1C1611] p-3 rounded-xl border border-slate-200/80 dark:border-[#3E3731]/60 text-xs tabular-nums">
                               <div>
-                                <p className="text-[10px] text-slate-500 dark:text-[#A8B9D3] leading-tight">
+                                <p className="text-[10px] text-slate-500 dark:text-[#BEB6AC] leading-tight">
                                   Saat Minus ({selectedProductStat.negDays} hari)
                                 </p>
                                 <p className="font-bold text-rose-600 dark:text-[#FF5B62] text-xs sm:text-[13px] mt-0.5">
@@ -3821,8 +3811,8 @@ export default function App() {
                                 </p>
                               </div>
 
-                              <div className="sm:border-l border-t sm:border-t-0 border-slate-200 dark:border-[#203F70]/60 pt-2 sm:pt-0 sm:pl-3">
-                                <p className="text-[10px] text-slate-500 dark:text-[#A8B9D3] leading-tight">
+                              <div className="sm:border-l border-t sm:border-t-0 border-slate-200 dark:border-[#3E3731]/60 pt-2 sm:pt-0 sm:pl-3">
+                                <p className="text-[10px] text-slate-500 dark:text-[#BEB6AC] leading-tight">
                                   Saat Lebih ({selectedProductStat.posDays} hari)
                                 </p>
                                 <p className="font-bold text-emerald-600 dark:text-[#16D6A0] text-xs sm:text-[13px] mt-0.5">
@@ -3840,8 +3830,8 @@ export default function App() {
                                 </p>
                               </div>
 
-                              <div className="sm:border-l border-t sm:border-t-0 border-slate-200 dark:border-[#203F70]/60 pt-2 sm:pt-0 sm:pl-3">
-                                <p className="text-[10px] text-slate-500 dark:text-[#A8B9D3] leading-tight">
+                              <div className="sm:border-l border-t sm:border-t-0 border-slate-200 dark:border-[#3E3731]/60 pt-2 sm:pt-0 sm:pl-3">
+                                <p className="text-[10px] text-slate-500 dark:text-[#BEB6AC] leading-tight">
                                   {viewScope === 'month'
                                     ? 'Hasil Akhir Bulan Ini'
                                     : viewScope === 'range'
@@ -3857,7 +3847,7 @@ export default function App() {
                                       ? 'text-rose-600 dark:text-[#FF5B62]'
                                       : selectedProductStat.netVal > 0.5
                                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                      : 'text-slate-900 dark:text-[#F4F7FF]'
+                                      : 'text-slate-900 dark:text-[#FBF6F1]'
                                   }`}
                                 >
                                   {formatQtyMap(
@@ -3872,7 +3862,7 @@ export default function App() {
                                       ? 'text-rose-600 dark:text-[#FF5B62]'
                                       : selectedProductStat.netVal > 0.5
                                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                                      : 'text-slate-500 dark:text-[#A8B9D3]'
+                                      : 'text-slate-500 dark:text-[#BEB6AC]'
                                   }`}
                                 >
                                   {selectedProductStat.netVal < -0.5
@@ -3886,22 +3876,22 @@ export default function App() {
                           </div>
 
                           {/* Product Metadata Strip */}
-                          <div className="bg-slate-50/90 dark:bg-[#17315B]/50 border-t border-slate-200 dark:border-[#203F70] px-3.5 py-2.5 grid grid-cols-2 gap-y-1.5 gap-x-3 text-[11px]">
+                          <div className="bg-slate-50/90 dark:bg-[#312A25]/50 border-t border-slate-200 dark:border-[#3E3731] px-3.5 py-2.5 grid grid-cols-2 gap-y-1.5 gap-x-3 text-[11px]">
                             <div>
-                              <span className="block text-[9px] text-slate-500 dark:text-[#A8B9D3]/80">
+                              <span className="block text-[9px] text-slate-500 dark:text-[#BEB6AC]/80">
                                 Harga / Unit:
                               </span>
-                              <span className="text-slate-900 dark:text-[#F4F7FF] font-medium font-mono">
+                              <span className="text-slate-900 dark:text-[#FBF6F1] font-medium font-mono">
                                 {selectedProductStat.lastUnitPrice > 0
                                   ? formatRupiah(selectedProductStat.lastUnitPrice, false)
                                   : '-'}
                               </span>
                             </div>
                             <div>
-                              <span className="block text-[9px] text-slate-500 dark:text-[#A8B9D3]/80">
+                              <span className="block text-[9px] text-slate-500 dark:text-[#BEB6AC]/80">
                                 Kemasan / Konversi:
                               </span>
-                              <span className="text-slate-900 dark:text-[#F4F7FF] font-medium">
+                              <span className="text-slate-900 dark:text-[#FBF6F1] font-medium">
                                 {getItemPackagingSpec(selectedProductStat.name)
                                   ?.specText || '-'}
                               </span>
@@ -3985,7 +3975,7 @@ export default function App() {
                   className={`rounded-2xl border-2 border-dashed p-5 sm:p-6 cursor-pointer transition-colors flex flex-col items-center text-center space-y-3 ${
                     isDragging
                       ? 'border-amber-500 bg-amber-50/70 dark:border-amber-400 dark:bg-amber-950/25'
-                      : 'border-slate-300 dark:border-[#1E355D] bg-slate-50/60 dark:bg-[#0A162B] hover:border-amber-500 dark:hover:border-amber-400'
+                      : 'border-slate-300 dark:border-[#352E28] bg-slate-50/60 dark:bg-[#17120E] hover:border-amber-500 dark:hover:border-amber-400'
                   }`}
                 >
                   <div className="w-12 h-12 rounded-2xl bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shadow-xs">
@@ -4056,7 +4046,7 @@ export default function App() {
                   className={`rounded-2xl border-2 border-dashed p-5 sm:p-6 cursor-pointer transition-colors flex flex-col items-center text-center space-y-3 ${
                     isPnlDragging
                       ? 'border-fuchsia-500 bg-fuchsia-50/70 dark:border-fuchsia-400 dark:bg-fuchsia-950/25'
-                      : 'border-slate-300 dark:border-[#1E355D] bg-slate-50/60 dark:bg-[#0A162B] hover:border-fuchsia-500 dark:hover:border-fuchsia-400'
+                      : 'border-slate-300 dark:border-[#352E28] bg-slate-50/60 dark:bg-[#17120E] hover:border-fuchsia-500 dark:hover:border-fuchsia-400'
                   }`}
                 >
                   <div className="w-12 h-12 rounded-2xl bg-fuchsia-100/90 dark:bg-fuchsia-500/20 text-fuchsia-700 dark:text-fuchsia-300 flex items-center justify-center shadow-xs">
@@ -4245,7 +4235,7 @@ export default function App() {
 
             <MotionSection className="surface-3d rounded-3xl p-5 sm:p-6 space-y-5">
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#391042] dark:text-white">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#451300] dark:text-white">
                   <GsapWordTitle text="Pengaturan Tampilan" />
                 </h2>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -4253,32 +4243,32 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#F0D5EC] dark:border-slate-800/90">
+              <div className="pt-2 border-t border-[#F9D6C9] dark:border-slate-800/90">
                 <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-[#391042] dark:text-white">
+                    <div className="font-semibold text-[#451300] dark:text-white">
                       Tema Tampilan
                     </div>
                     <div className="text-sm text-slate-500 dark:text-slate-400">
                       {isDark
-                        ? 'Aktif: Tema Gelap (Navy & Gold)'
-                        : 'Aktif: Tema Wizzmie Pink & Plum (Cerah)'}
+                        ? 'Aktif: Tema Midnight Ember'
+                        : 'Aktif: Tema Terang (Cream & Ember)'}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsDark((prev) => !prev)}
-                    className="btn-3d-soft px-4 py-2.5 text-sm font-semibold rounded-xl text-[#391042] dark:text-slate-100 flex items-center gap-2 self-start sm:self-auto min-h-[44px] cursor-pointer"
+                    className="btn-3d-soft px-4 py-2.5 text-sm font-semibold rounded-xl text-[#451300] dark:text-slate-100 flex items-center gap-2 self-start sm:self-auto min-h-[44px] cursor-pointer"
                   >
                     {isDark ? (
                       <Sun className="w-4 h-4 text-amber-400" />
                     ) : (
-                      <Moon className="w-4 h-4 text-[#C61196]" />
+                      <Moon className="w-4 h-4 text-[#BE490C]" />
                     )}
                     <span>
                       {isDark
-                        ? 'Pakai Tema Wizzmie Pink (Cerah)'
-                        : 'Ganti ke Tema Gelap (Navy & Gold)'}
+                        ? 'Pakai Tema Terang'
+                        : 'Ganti ke Tema Midnight Ember'}
                     </span>
                   </button>
                 </div>
@@ -4313,12 +4303,9 @@ export default function App() {
         onCancel={handleCancelPnlPeriod}
       />
 
-      {/* Mobile Fixed Bottom Navigation Bar */}
-      <nav
-        aria-label="Menu utama"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#061329]/95 backdrop-blur-md border-t border-[#EBC7E9] dark:border-[#203F70] shadow-[0_-8px_24px_-6px_rgba(110,17,104,0.18)]"
-      >
-        <div className="grid grid-cols-4 h-16">
+      {/* Mobile floating dock */}
+      <nav aria-label="Menu utama" className="md:hidden fixed bottom-3 left-3 right-3 z-30 wz-navbar">
+        <div className="grid grid-cols-4 h-16 p-1.5 gap-1">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -4330,19 +4317,10 @@ export default function App() {
                   setActiveKeperluanPageId(null);
                   setActiveTab(item.id);
                 }}
-                className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] px-0.5 transition-colors cursor-pointer ${
-                  isActive
-                    ? 'text-[#C61196] dark:text-[#FFC400] font-bold'
-                    : 'text-[#6E4877] dark:text-[#A8B9D3] font-medium hover:text-[#391042] dark:hover:text-[#F4F7FF]'
-                }`}
+                className={`wz-dock-item ${isActive ? 'is-active' : ''}`}
               >
                 {item.icon}
-                <span className="text-[10px] leading-none truncate max-w-full">
-                  {item.mobileLabel}
-                </span>
-                {isActive && (
-                  <span className="absolute bottom-0 left-3 right-3 h-[3px] rounded-t-full bg-[#E0139C] dark:bg-[#FFC400]" />
-                )}
+                <span className="text-[10px] leading-none truncate max-w-full">{item.mobileLabel}</span>
               </button>
             );
           })}
@@ -4457,7 +4435,7 @@ function EmptyStateCard({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 via-white to-sky-50 dark:from-[#0D1C34] dark:via-[#10213F] dark:to-[#070D1E] border border-slate-200 dark:border-[#1E355D] shadow-[0_12px_28px_-12px_rgba(245,158,11,0.22)] min-h-[220px]">
+        <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 via-white to-sky-50 dark:from-[#1D1712] dark:via-[#221C17] dark:to-[#0E0A08] border border-slate-200 dark:border-[#352E28] shadow-[0_12px_28px_-12px_rgba(149,199,71,0.22)] min-h-[220px]">
           {!imgFailed ? (
             <img
               src={heroInventory3d}
@@ -4544,7 +4522,7 @@ function ReadableStockRow({
   return (
     <>
       <article
-        className="bg-white dark:bg-[#102344] border border-[#EBC7E9] dark:border-[#203F70] rounded-2xl overflow-hidden shadow-sm transition-all duration-200"
+        className="bg-white dark:bg-[#241E19] border border-[#F8C8B6] dark:border-[#3E3731] rounded-2xl overflow-hidden shadow-sm transition-all duration-200"
         data-purpose="inventory-item"
       >
         <div className="p-3.5 sm:p-4">
@@ -4555,16 +4533,16 @@ function ReadableStockRow({
                 <button
                   type="button"
                   onClick={onTitleClick}
-                  className="text-sm sm:text-[15px] font-bold text-[#391042] dark:text-[#F4F7FF] hover:text-[#C61196] dark:hover:text-[#FFC400] leading-snug text-left break-words cursor-pointer"
+                  className="text-sm sm:text-[15px] font-bold text-[#451300] dark:text-[#FBF6F1] hover:text-[#BE490C] dark:hover:text-[#ACE25B] leading-snug text-left break-words cursor-pointer"
                 >
                   {title}
                 </button>
               ) : (
-                <h2 className="text-sm sm:text-[15px] font-bold text-[#391042] dark:text-[#F4F7FF] leading-snug break-words">
+                <h2 className="text-sm sm:text-[15px] font-bold text-[#451300] dark:text-[#FBF6F1] leading-snug break-words">
                   {title}
                 </h2>
               )}
-              <span className="block text-[10px] sm:text-[11px] text-[#7D4E85] dark:text-[#A8B9D3] mt-0.5">
+              <span className="block text-[10px] sm:text-[11px] text-[#924D32] dark:text-[#BEB6AC] mt-0.5">
                 {subtitleText}
               </span>
             </div>
@@ -4573,7 +4551,7 @@ function ReadableStockRow({
               type="button"
               onClick={() => setIsFormulaOpen(true)}
               title="Ketuk untuk lihat rumus lengkap selisih"
-              className="text-right shrink-0 tabular-nums rounded-lg px-1.5 py-1 -mr-1.5 -mt-1 hover:bg-[#FDF3FB] dark:hover:bg-[#17315B]/70 transition-colors cursor-pointer group"
+              className="text-right shrink-0 tabular-nums rounded-lg px-1.5 py-1 -mr-1.5 -mt-1 hover:bg-[#FAF6F1] dark:hover:bg-[#312A25]/70 transition-colors cursor-pointer group"
             >
               <div className="flex items-center justify-end space-x-1.5">
                 <span
@@ -4581,8 +4559,8 @@ function ReadableStockRow({
                     state === 'neg'
                       ? 'bg-rose-500 dark:bg-[#FF5B62] text-white'
                       : state === 'pos'
-                      ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#061329]'
-                      : 'bg-[#F3E2F1] dark:bg-[#17315B] text-[#5B2163] dark:text-[#A8B9D3]'
+                      ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#140F0B]'
+                      : 'bg-[#ECE7E2] dark:bg-[#312A25] text-[#6B2300] dark:text-[#BEB6AC]'
                   }`}
                 >
                   {state === 'neg' ? 'MINUS' : state === 'pos' ? 'LEBIH' : 'PAS'}
@@ -4593,7 +4571,7 @@ function ReadableStockRow({
                       ? 'text-rose-600 dark:text-[#FF5B62]'
                       : state === 'pos'
                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                      : 'text-[#6E4877] dark:text-[#A8B9D3]'
+                      : 'text-[#814730] dark:text-[#BEB6AC]'
                   }`}
                 >
                   {formatQty(Math.abs(diffQty))} {unit}
@@ -4605,7 +4583,7 @@ function ReadableStockRow({
                     ? 'text-rose-600 dark:text-[#FF5B62]'
                     : state === 'pos'
                     ? 'text-emerald-600 dark:text-[#16D6A0]'
-                    : 'text-[#6E4877] dark:text-[#A8B9D3]'
+                    : 'text-[#814730] dark:text-[#BEB6AC]'
                 }`}
               >
                 {state === 'neg'
@@ -4620,10 +4598,10 @@ function ReadableStockRow({
           {/* Expanded Section: Di Sistem ESB vs Hitungan Gudang + Quick Metrics Row */}
           {isExpanded && (
             <>
-              <div className="grid grid-cols-2 gap-2 bg-[#FAF5FC] dark:bg-[#0c1b35] p-2.5 rounded-xl border border-[#EDD5EC] dark:border-[#203F70]/60 text-xs tabular-nums">
+              <div className="grid grid-cols-2 gap-2 bg-[#FBF6F1] dark:bg-[#1C1611] p-2.5 rounded-xl border border-[#F6D6C9] dark:border-[#3E3731]/60 text-xs tabular-nums">
                 <div className="flex items-center space-x-2">
                   <svg
-                    className="w-4 h-4 text-[#C61196] dark:text-[#83B9FF] shrink-0"
+                    className="w-4 h-4 text-[#BE490C] dark:text-[#C2B4A1] shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -4636,18 +4614,18 @@ function ReadableStockRow({
                     />
                   </svg>
                   <div className="min-w-0">
-                    <p className="text-[10px] text-[#7D4E85] dark:text-[#A8B9D3] leading-tight">
+                    <p className="text-[10px] text-[#924D32] dark:text-[#BEB6AC] leading-tight">
                       Di Sistem ESB
                     </p>
-                    <p className="font-bold text-[#391042] dark:text-[#F4F7FF] text-xs sm:text-[13px] font-mono mt-0.5">
+                    <p className="font-bold text-[#451300] dark:text-[#FBF6F1] text-xs sm:text-[13px] font-mono mt-0.5">
                       {formatQty(sysQty)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-2 border-l border-[#EBCEE9] dark:border-[#203F70]/50 pl-2.5">
+                <div className="flex items-center space-x-2 border-l border-[#F6CFC0] dark:border-[#3E3731]/50 pl-2.5">
                   <svg
-                    className="w-4 h-4 text-[#C61196] dark:text-[#83B9FF] shrink-0"
+                    className="w-4 h-4 text-[#BE490C] dark:text-[#C2B4A1] shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -4660,20 +4638,20 @@ function ReadableStockRow({
                     />
                   </svg>
                   <div className="min-w-0">
-                    <p className="text-[10px] text-[#7D4E85] dark:text-[#A8B9D3] leading-tight">
+                    <p className="text-[10px] text-[#924D32] dark:text-[#BEB6AC] leading-tight">
                       Hitungan Gudang
                     </p>
-                    <p className="font-bold text-[#391042] dark:text-[#F4F7FF] text-xs sm:text-[13px] font-mono mt-0.5">
+                    <p className="font-bold text-[#451300] dark:text-[#FBF6F1] text-xs sm:text-[13px] font-mono mt-0.5">
                       {formatQty(opQty)} {unit}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-12 gap-2 pt-2.5 mt-2.5 border-t border-[#EED7EC] dark:border-[#203F70]/60 text-xs tabular-nums">
+              <div className="grid grid-cols-12 gap-2 pt-2.5 mt-2.5 border-t border-[#F6D8CC] dark:border-[#3E3731]/60 text-xs tabular-nums">
               <div className="col-span-5 flex items-center space-x-1.5 min-w-0">
                 <svg
-                  className="w-3.5 h-3.5 text-[#C61196] dark:text-[#FFC400] shrink-0"
+                  className="w-3.5 h-3.5 text-[#BE490C] dark:text-[#ACE25B] shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -4686,10 +4664,10 @@ function ReadableStockRow({
                   />
                 </svg>
                 <div className="min-w-0">
-                  <p className="text-[10px] text-[#7D4E85] dark:text-[#A8B9D3] leading-tight">
+                  <p className="text-[10px] text-[#924D32] dark:text-[#BEB6AC] leading-tight">
                     Harga / Unit
                   </p>
-                  <p className="font-bold text-[#391042] dark:text-[#F4F7FF] text-[11px] sm:text-xs font-mono mt-0.5 whitespace-nowrap">
+                  <p className="font-bold text-[#451300] dark:text-[#FBF6F1] text-[11px] sm:text-xs font-mono mt-0.5 whitespace-nowrap">
                     {valUnit > 0 ? formatRupiah(valUnit, false) : '-'}
                   </p>
                 </div>
@@ -4699,10 +4677,10 @@ function ReadableStockRow({
                 type="button"
                 onClick={() => setIsFormulaOpen(true)}
                 title="Ketuk untuk lihat rincian rumus selisih"
-                className="col-span-7 flex items-center space-x-1.5 border-l border-[#EBCEE9] dark:border-[#203F70]/50 pl-2 min-w-0 text-left rounded-lg py-0.5 -my-0.5 hover:bg-[#FDF3FB] dark:hover:bg-[#17315B]/70 transition-colors cursor-pointer group"
+                className="col-span-7 flex items-center space-x-1.5 border-l border-[#F6CFC0] dark:border-[#3E3731]/50 pl-2 min-w-0 text-left rounded-lg py-0.5 -my-0.5 hover:bg-[#FAF6F1] dark:hover:bg-[#312A25]/70 transition-colors cursor-pointer group"
               >
                 <svg
-                  className="w-3.5 h-3.5 text-[#C61196] dark:text-[#83B9FF] shrink-0"
+                  className="w-3.5 h-3.5 text-[#BE490C] dark:text-[#C2B4A1] shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -4715,7 +4693,7 @@ function ReadableStockRow({
                   />
                 </svg>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] text-[#7D4E85] dark:text-[#A8B9D3] leading-tight">
+                  <p className="text-[10px] text-[#924D32] dark:text-[#BEB6AC] leading-tight">
                     Selisih
                   </p>
                   <p
@@ -4724,7 +4702,7 @@ function ReadableStockRow({
                         ? 'text-rose-600 dark:text-[#FF5B62]'
                         : state === 'pos'
                         ? 'text-emerald-600 dark:text-[#16D6A0]'
-                        : 'text-[#6E4877] dark:text-[#A8B9D3]'
+                        : 'text-[#814730] dark:text-[#BEB6AC]'
                     }`}
                   >
                     {selisihDetailText || 'Pas (0)'}
@@ -4739,26 +4717,26 @@ function ReadableStockRow({
         {/* Disclosed Metadata Section */}
         {isExpanded && (
           <div
-            className="bg-[#FDF7FC] dark:bg-[#17315B]/50 border-t border-[#EED7EC] dark:border-[#203F70] px-3.5 py-2.5 space-y-2 text-[11px]"
+            className="bg-[#FDF8F3] dark:bg-[#312A25]/50 border-t border-[#F6D8CC] dark:border-[#3E3731] px-3.5 py-2.5 space-y-2 text-[11px]"
             data-purpose="item-expanded-metadata"
           >
             <div>
-              <span className="block text-[9px] text-[#7D4E85] dark:text-[#A8B9D3]/80">
+              <span className="block text-[9px] text-[#924D32] dark:text-[#BEB6AC]/80">
                 Kemasan / Konversi:
               </span>
-              <span className="text-[#391042] dark:text-[#F4F7FF] font-medium">
+              <span className="text-[#451300] dark:text-[#FBF6F1] font-medium">
                 {packagingDisplay}
               </span>
             </div>
 
-            <div className="pt-2 border-t border-[#EED7EC] dark:border-[#203F70]/60 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10px] text-[#7D4E85] dark:text-[#A8B9D3] tabular-nums font-mono">
+            <div className="pt-2 border-t border-[#F6D8CC] dark:border-[#3E3731]/60 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[10px] text-[#924D32] dark:text-[#BEB6AC] tabular-nums font-mono">
                 {fileDateSummaryLine}
               </span>
               <button
                 type="button"
                 onClick={() => setIsFormulaOpen(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FDE7F8] hover:bg-[#FAD2F1] dark:bg-[#83B9FF]/15 dark:hover:bg-[#83B9FF]/25 border border-[#F2BCE7] dark:border-[#83B9FF]/30 text-[10px] font-bold text-[#8E106E] dark:text-[#83B9FF] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEEAE2] hover:bg-[#FED6C7] dark:bg-[#C2B4A1]/15 dark:hover:bg-[#C2B4A1]/25 border border-[#FEBFA8] dark:border-[#C2B4A1]/30 text-[10px] font-bold text-[#8B3202] dark:text-[#C2B4A1] transition-colors cursor-pointer"
               >
                 <span>Klik untuk rincian rumus</span>
                 <ArrowRight className="w-3 h-3" />
@@ -4771,7 +4749,7 @@ function ReadableStockRow({
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="w-full py-1.5 px-3 bg-[#FAF0F8] hover:bg-[#F5E2F2] dark:bg-[#14284b] dark:hover:bg-[#17315B]/80 flex items-center justify-center space-x-1.5 text-[11px] text-[#5E1A59] dark:text-[#A8B9D3] font-semibold border-t border-[#EED7EC] dark:border-[#203F70] transition-colors cursor-pointer"
+          className="w-full py-1.5 px-3 bg-[#F7F3EE] hover:bg-[#ECE8E3] dark:bg-[#29221D] dark:hover:bg-[#312A25]/80 flex items-center justify-center space-x-1.5 text-[11px] text-[#672200] dark:text-[#BEB6AC] font-semibold border-t border-[#F6D8CC] dark:border-[#3E3731] transition-colors cursor-pointer"
           data-purpose="detail-toggle-button"
         >
           <span>{isExpanded ? 'Tutup Detail' : 'Lihat Detail'}</span>
@@ -4846,25 +4824,25 @@ function SelisihFormulaModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-xl bg-white dark:bg-[#08152C] border border-slate-200 dark:border-[#203F70] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92vh] flex flex-col shadow-2xl"
+        className="w-full sm:max-w-xl bg-white dark:bg-[#16110D] border border-slate-200 dark:border-[#3E3731] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92vh] flex flex-col shadow-2xl"
       >
         {/* Premium Modal Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-[#203F70] bg-slate-50/90 dark:bg-[#061124] flex items-start justify-between gap-4 shrink-0">
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-[#3E3731] bg-slate-50/90 dark:bg-[#120D0A] flex items-start justify-between gap-4 shrink-0">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/35 text-amber-700 dark:text-[#FFC400]">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/35 text-amber-700 dark:text-[#ACE25B]">
                 Rincian Rumus Perhitungan
               </span>
               {dateLabel && (
-                <span className="text-xs font-semibold text-slate-500 dark:text-[#A8B9D3]">
+                <span className="text-xs font-semibold text-slate-500 dark:text-[#BEB6AC]">
                   {dateLabel}
                 </span>
               )}
             </div>
-            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F4F7FF] leading-snug pt-0.5">
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#FBF6F1] leading-snug pt-0.5">
               {b.productName}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-[#A8B9D3]">
+            <p className="text-xs text-slate-500 dark:text-[#BEB6AC]">
               {b.productCode ? `Kode: ${b.productCode} · ` : ''}Bagian:{' '}
               {b.category}
             </p>
@@ -4874,7 +4852,7 @@ function SelisihFormulaModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup penjelasan rumus"
-            className="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-[#142B52] border border-slate-300/60 dark:border-[#254980] text-slate-600 dark:text-[#F4F7FF] hover:opacity-80 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-[#2C2520] border border-slate-300/60 dark:border-[#47403A] text-slate-600 dark:text-[#FBF6F1] hover:opacity-80 flex items-center justify-center cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -4886,14 +4864,14 @@ function SelisihFormulaModal({
           <div
             className={`p-4 sm:p-5 rounded-2xl border ${
               b.state === 'neg'
-                ? 'bg-rose-50/90 dark:bg-[#19162B] border-rose-200 dark:border-[#FF5B62]/40'
+                ? 'bg-rose-50/90 dark:bg-[#191511] border-rose-200 dark:border-[#FF5B62]/40'
                 : b.state === 'pos'
-                ? 'bg-emerald-50/90 dark:bg-[#0D272F] border-emerald-200 dark:border-[#16D6A0]/40'
-                : 'bg-slate-100 dark:bg-[#102344] border-slate-200 dark:border-[#203F70]'
+                ? 'bg-emerald-50/90 dark:bg-[#211D1A] border-emerald-200 dark:border-[#16D6A0]/40'
+                : 'bg-slate-100 dark:bg-[#241E19] border-slate-200 dark:border-[#3E3731]'
             }`}
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#A8B9D3]">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#BEB6AC]">
                 Hasil Akhir Selisih
               </span>
               <span
@@ -4901,8 +4879,8 @@ function SelisihFormulaModal({
                   b.state === 'neg'
                     ? 'bg-rose-500 dark:bg-[#FF5B62] text-white'
                     : b.state === 'pos'
-                    ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#061329]'
-                    : 'bg-slate-300 dark:bg-[#17315B] text-slate-800 dark:text-[#F4F7FF]'
+                    ? 'bg-emerald-500 dark:bg-[#16D6A0] text-white dark:text-[#140F0B]'
+                    : 'bg-slate-300 dark:bg-[#312A25] text-slate-800 dark:text-[#FBF6F1]'
                 }`}
               >
                 {statusWord}
@@ -4911,7 +4889,7 @@ function SelisihFormulaModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70 dark:border-white/10 tabular-nums">
               <div>
-                <span className="block text-[11px] text-slate-500 dark:text-[#A8B9D3]">
+                <span className="block text-[11px] text-slate-500 dark:text-[#BEB6AC]">
                   Jumlah Selisih Fisik
                 </span>
                 <div
@@ -4920,20 +4898,20 @@ function SelisihFormulaModal({
                       ? 'text-rose-600 dark:text-[#FF5B62]'
                       : b.state === 'pos'
                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                      : 'text-slate-800 dark:text-[#F4F7FF]'
+                      : 'text-slate-800 dark:text-[#FBF6F1]'
                   }`}
                 >
                   {signSymbol} {formatQty(Math.abs(b.diffQty))} {b.unit}
                 </div>
                 {selisihDetailText && (
-                  <div className="text-xs font-semibold text-slate-600 dark:text-[#A8B9D3] font-mono mt-0.5">
+                  <div className="text-xs font-semibold text-slate-600 dark:text-[#BEB6AC] font-mono mt-0.5">
                     Setara: {selisihDetailText}
                   </div>
                 )}
               </div>
 
               <div className="sm:text-right sm:border-l sm:border-slate-200/70 dark:sm:border-white/10 sm:pl-4">
-                <span className="block text-[11px] text-slate-500 dark:text-[#A8B9D3]">
+                <span className="block text-[11px] text-slate-500 dark:text-[#BEB6AC]">
                   Nilai Rupiah Selisih
                 </span>
                 <div
@@ -4942,14 +4920,14 @@ function SelisihFormulaModal({
                       ? 'text-rose-600 dark:text-[#FF5B62]'
                       : b.state === 'pos'
                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                      : 'text-slate-600 dark:text-[#A8B9D3]'
+                      : 'text-slate-600 dark:text-[#BEB6AC]'
                   }`}
                 >
                   {b.state === 'eq'
                     ? 'Rp 0'
                     : `${signSymbol} ${formatRupiah(b.diffVal)}`}
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-[#A8B9D3] font-mono mt-0.5">
+                <div className="text-[11px] text-slate-500 dark:text-[#BEB6AC] font-mono mt-0.5">
                   Di file Excel: {outerFileDiff}
                 </div>
               </div>
@@ -4957,40 +4935,40 @@ function SelisihFormulaModal({
           </div>
 
           {/* Step 1: Rumus Dasar Selisih */}
-          <div className="bg-slate-50/90 dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div className="bg-slate-50/90 dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-lg bg-sky-500/15 dark:bg-[#83B9FF]/20 border border-sky-500/30 dark:border-[#83B9FF]/30 text-sky-700 dark:text-[#83B9FF] font-extrabold text-xs flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-lg bg-sky-500/15 dark:bg-[#C2B4A1]/20 border border-sky-500/30 dark:border-[#C2B4A1]/30 text-sky-700 dark:text-[#C2B4A1] font-extrabold text-xs flex items-center justify-center shrink-0">
                 1
               </span>
               <div>
-                <h4 className="font-bold text-slate-900 dark:text-[#F4F7FF] text-sm">
+                <h4 className="font-bold text-slate-900 dark:text-[#FBF6F1] text-sm">
                   Cara Hitung Selisih Jumlah ({b.unit})
                 </h4>
-                <p className="text-[11px] text-slate-500 dark:text-[#A8B9D3]">
+                <p className="text-[11px] text-slate-500 dark:text-[#BEB6AC]">
                   Rumus: Hitungan Gudang dikurangi Di Sistem ESB
                 </p>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#061329] border border-slate-200/80 dark:border-[#203F70] rounded-xl p-3.5 font-mono text-xs sm:text-[13px] tabular-nums space-y-2.5">
+            <div className="bg-white dark:bg-[#140F0B] border border-slate-200/80 dark:border-[#3E3731] rounded-xl p-3.5 font-mono text-xs sm:text-[13px] tabular-nums space-y-2.5">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-sans text-slate-500 dark:text-[#A8B9D3]">
+                <span className="font-sans text-slate-500 dark:text-[#BEB6AC]">
                   Hitungan Gudang (Fisik)
                 </span>
-                <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                   {formatQty(b.opQty)} {b.unit}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="font-sans text-slate-500 dark:text-[#A8B9D3]">
+                <span className="font-sans text-slate-500 dark:text-[#BEB6AC]">
                   Di Sistem ESB
                 </span>
-                <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                   - {formatQty(b.sysQty)} {b.unit}
                 </span>
               </div>
-              <div className="border-t border-slate-200 dark:border-[#203F70] pt-2.5 flex items-center justify-between gap-3">
-                <span className="font-sans font-bold text-slate-800 dark:text-[#F4F7FF]">
+              <div className="border-t border-slate-200 dark:border-[#3E3731] pt-2.5 flex items-center justify-between gap-3">
+                <span className="font-sans font-bold text-slate-800 dark:text-[#FBF6F1]">
                   Hasil Selisih
                 </span>
                 <span
@@ -4999,7 +4977,7 @@ function SelisihFormulaModal({
                       ? 'text-rose-600 dark:text-[#FF5B62]'
                       : b.state === 'pos'
                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                      : 'text-slate-900 dark:text-[#F4F7FF]'
+                      : 'text-slate-900 dark:text-[#FBF6F1]'
                   }`}
                 >
                   = {formatSignedQty(b.diffQty)} {b.unit}
@@ -5007,7 +4985,7 @@ function SelisihFormulaModal({
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-[#A8B9D3] leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#BEB6AC] leading-relaxed">
               {b.state === 'neg'
                 ? `Penjelasan: Stok fisik di gudang lebih sedikit ${formatQty(
                     Math.abs(b.diffQty)
@@ -5021,26 +4999,26 @@ function SelisihFormulaModal({
           </div>
 
           {/* Step 2: Rumus Konversi Kemasan (Dus / Pack / Botol / Pcs) */}
-          <div className="bg-slate-50/90 dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div className="bg-slate-50/90 dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-lg bg-amber-500/15 dark:bg-[#FFC400]/20 border border-amber-500/30 dark:border-[#FFC400]/30 text-amber-700 dark:text-[#FFC400] font-extrabold text-xs flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-lg bg-amber-500/15 dark:bg-[#ACE25B]/20 border border-amber-500/30 dark:border-[#ACE25B]/30 text-amber-700 dark:text-[#ACE25B] font-extrabold text-xs flex items-center justify-center shrink-0">
                 2
               </span>
               <div>
-                <h4 className="font-bold text-slate-900 dark:text-[#F4F7FF] text-sm">
+                <h4 className="font-bold text-slate-900 dark:text-[#FBF6F1] text-sm">
                   Cara Hitung Konversi Kemasan (Dus / Pack)
                 </h4>
-                <p className="text-[11px] text-slate-500 dark:text-[#A8B9D3]">
+                <p className="text-[11px] text-slate-500 dark:text-[#BEB6AC]">
                   Mengubah {formatQty(Math.abs(b.diffQty))} {b.unit} ke satuan kemasan gudang
                 </p>
               </div>
             </div>
 
-            <div className="bg-amber-500/10 dark:bg-[#17315B]/80 border border-amber-500/25 dark:border-[#254980] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span className="text-xs text-slate-500 dark:text-[#A8B9D3]">
+            <div className="bg-amber-500/10 dark:bg-[#312A25]/80 border border-amber-500/25 dark:border-[#47403A] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span className="text-xs text-slate-500 dark:text-[#BEB6AC]">
                 Standar Kemasan Barang:
               </span>
-              <strong className="text-xs sm:text-sm text-slate-900 dark:text-[#FFC400]">
+              <strong className="text-xs sm:text-sm text-slate-900 dark:text-[#ACE25B]">
                 {b.specText}
               </strong>
             </div>
@@ -5050,10 +5028,10 @@ function SelisihFormulaModal({
                 {b.conversionSteps.map((step, i) => (
                   <div
                     key={`${step.targetUnitLabel}-${i}`}
-                    className="bg-white dark:bg-[#061329] border border-slate-200/80 dark:border-[#203F70] rounded-xl p-3.5 space-y-2"
+                    className="bg-white dark:bg-[#140F0B] border border-slate-200/80 dark:border-[#3E3731] rounded-xl p-3.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-slate-700 dark:text-[#F4F7FF]">
+                      <span className="text-xs font-bold text-slate-700 dark:text-[#FBF6F1]">
                         Konversi ke {step.targetUnitLabel}
                       </span>
                       <span
@@ -5067,56 +5045,56 @@ function SelisihFormulaModal({
                       </span>
                     </div>
 
-                    <div className="bg-slate-50 dark:bg-[#0c1b35] border border-slate-200/60 dark:border-[#203F70]/60 rounded-lg px-3 py-2 font-mono text-xs tabular-nums flex items-center justify-between gap-2">
-                      <span className="text-slate-600 dark:text-[#A8B9D3]">
+                    <div className="bg-slate-50 dark:bg-[#1C1611] border border-slate-200/60 dark:border-[#3E3731]/60 rounded-lg px-3 py-2 font-mono text-xs tabular-nums flex items-center justify-between gap-2">
+                      <span className="text-slate-600 dark:text-[#BEB6AC]">
                         {step.formulaText}
                       </span>
-                      <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                      <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                         = {step.resultText}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-500 dark:text-[#A8B9D3] leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-[#BEB6AC] leading-relaxed">
                       {step.explanationText}
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500 dark:text-[#A8B9D3]">
+              <p className="text-xs text-slate-500 dark:text-[#BEB6AC]">
                 Barang ini menggunakan satuan dasar ({b.unit}) tanpa konversi dus/pack tambahan.
               </p>
             )}
 
-            <div className="bg-white dark:bg-[#061329] border border-slate-200/80 dark:border-[#203F70] rounded-xl p-3.5 space-y-1.5">
-              <div className="text-xs font-bold text-slate-800 dark:text-[#F4F7FF]">
+            <div className="bg-white dark:bg-[#140F0B] border border-slate-200/80 dark:border-[#3E3731] rounded-xl p-3.5 space-y-1.5">
+              <div className="text-xs font-bold text-slate-800 dark:text-[#FBF6F1]">
                 Asal Angka &ldquo;Di file {outerFileDiff}&rdquo;
               </div>
               {b.wasConvertedFromFile ? (
-                <p className="text-xs text-slate-600 dark:text-[#A8B9D3] leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-[#BEB6AC] leading-relaxed">
                   Di file Excel asli, barang ini tercatat dalam satuan{' '}
                   <strong>{b.originalUnit}</strong> sebesar{' '}
-                  <strong className="font-mono text-slate-900 dark:text-[#F4F7FF]">
+                  <strong className="font-mono text-slate-900 dark:text-[#FBF6F1]">
                     {formatSignedQty(b.originalDiffQty)} {b.originalUnit}
                   </strong>
                   . Aplikasi mengalikan{' '}
-                  <strong className="font-mono text-slate-900 dark:text-[#F4F7FF]">
+                  <strong className="font-mono text-slate-900 dark:text-[#FBF6F1]">
                     {formatSignedQty(b.originalDiffQty)} × {b.originalFactor}
                   </strong>{' '}
                   agar tampil dalam satuan{' '}
-                  <strong className="font-mono text-slate-900 dark:text-[#F4F7FF]">
+                  <strong className="font-mono text-slate-900 dark:text-[#FBF6F1]">
                     {formatSignedQty(b.diffQty)} {b.unit}
                   </strong>
                   .
                 </p>
               ) : (
-                <p className="text-xs text-slate-600 dark:text-[#A8B9D3] leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-[#BEB6AC] leading-relaxed">
                   Angka{' '}
-                  <strong className="font-mono text-slate-900 dark:text-[#F4F7FF]">
+                  <strong className="font-mono text-slate-900 dark:text-[#FBF6F1]">
                     {outerFileDiff}
                   </strong>{' '}
                   adalah hasil konversi selisih{' '}
-                  <strong className="font-mono text-slate-900 dark:text-[#F4F7FF]">
+                  <strong className="font-mono text-slate-900 dark:text-[#FBF6F1]">
                     {formatSignedQty(b.diffQty)} {b.unit}
                   </strong>{' '}
                   ke satuan kemasan utama (2 angka di belakang koma sesuai standar laporan Excel).
@@ -5126,37 +5104,37 @@ function SelisihFormulaModal({
           </div>
 
           {/* Step 3: Rumus Nilai Rupiah */}
-          <div className="bg-slate-50/90 dark:bg-[#102344] border border-slate-200 dark:border-[#203F70] rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div className="bg-slate-50/90 dark:bg-[#241E19] border border-slate-200 dark:border-[#3E3731] rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div className="flex items-center gap-2.5">
               <span className="w-6 h-6 rounded-lg bg-emerald-500/15 dark:bg-[#16D6A0]/20 border border-emerald-500/30 dark:border-[#16D6A0]/30 text-emerald-700 dark:text-[#16D6A0] font-extrabold text-xs flex items-center justify-center shrink-0">
                 3
               </span>
               <div>
-                <h4 className="font-bold text-slate-900 dark:text-[#F4F7FF] text-sm">
+                <h4 className="font-bold text-slate-900 dark:text-[#FBF6F1] text-sm">
                   Cara Hitung Nilai Rupiah
                 </h4>
-                <p className="text-[11px] text-slate-500 dark:text-[#A8B9D3]">
+                <p className="text-[11px] text-slate-500 dark:text-[#BEB6AC]">
                   Rumus: Jumlah Selisih dikali Harga Satuan
                 </p>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#061329] border border-slate-200/80 dark:border-[#203F70] rounded-xl p-3.5 font-mono text-xs sm:text-[13px] tabular-nums space-y-2.5">
+            <div className="bg-white dark:bg-[#140F0B] border border-slate-200/80 dark:border-[#3E3731] rounded-xl p-3.5 font-mono text-xs sm:text-[13px] tabular-nums space-y-2.5">
               {b.wasConvertedFromFile && b.originalFactor > 1 ? (
                 <>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-sans text-slate-500 dark:text-[#A8B9D3]">
+                    <span className="font-sans text-slate-500 dark:text-[#BEB6AC]">
                       Selisih di File ({b.originalUnit})
                     </span>
-                    <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                    <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                       {formatSignedQty(b.originalDiffQty)} {b.originalUnit}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-sans text-slate-500 dark:text-[#A8B9D3]">
+                    <span className="font-sans text-slate-500 dark:text-[#BEB6AC]">
                       Harga per {b.originalUnit}
                     </span>
-                    <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                    <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                       × {formatRupiah(b.valUnit, false)}
                     </span>
                   </div>
@@ -5164,25 +5142,25 @@ function SelisihFormulaModal({
               ) : (
                 <>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-sans text-slate-500 dark:text-[#A8B9D3]">
+                    <span className="font-sans text-slate-500 dark:text-[#BEB6AC]">
                       Jumlah Selisih ({b.unit})
                     </span>
-                    <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                    <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                       {formatSignedQty(b.diffQty)} {b.unit}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-sans text-slate-500 dark:text-[#A8B9D3]">
+                    <span className="font-sans text-slate-500 dark:text-[#BEB6AC]">
                       Harga / Unit ({b.unit})
                     </span>
-                    <span className="font-bold text-slate-900 dark:text-[#F4F7FF]">
+                    <span className="font-bold text-slate-900 dark:text-[#FBF6F1]">
                       × {formatRupiah(b.valUnit, false)}
                     </span>
                   </div>
                 </>
               )}
-              <div className="border-t border-slate-200 dark:border-[#203F70] pt-2.5 flex items-center justify-between gap-3">
-                <span className="font-sans font-bold text-slate-800 dark:text-[#F4F7FF]">
+              <div className="border-t border-slate-200 dark:border-[#3E3731] pt-2.5 flex items-center justify-between gap-3">
+                <span className="font-sans font-bold text-slate-800 dark:text-[#FBF6F1]">
                   Total Nilai Selisih
                 </span>
                 <span
@@ -5191,7 +5169,7 @@ function SelisihFormulaModal({
                       ? 'text-rose-600 dark:text-[#FF5B62]'
                       : b.state === 'pos'
                       ? 'text-emerald-600 dark:text-[#16D6A0]'
-                      : 'text-slate-900 dark:text-[#F4F7FF]'
+                      : 'text-slate-900 dark:text-[#FBF6F1]'
                   }`}
                 >
                   ={' '}
@@ -5205,7 +5183,7 @@ function SelisihFormulaModal({
         </div>
 
         {/* Footer Button */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-slate-200 dark:border-[#203F70] bg-slate-50 dark:bg-[#061124] shrink-0">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-slate-200 dark:border-[#3E3731] bg-slate-50 dark:bg-[#120D0A] shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -5292,7 +5270,7 @@ function BerandaProfitLossCard({
       sub: `${formatPercentId(pct(report.totalCogs))} dari Net Sales`,
       value: formatSignedRupiah(report.totalCogs),
       tone: 'text-slate-900 dark:text-white',
-      box: 'bg-slate-50/90 dark:bg-[#0D1C34] border-slate-200/80 dark:border-[#1A3157]',
+      box: 'bg-slate-50/90 dark:bg-[#1D1712] border-slate-200/80 dark:border-[#312A25]',
     },
     {
       label: 'Gross Profit',
@@ -5306,7 +5284,7 @@ function BerandaProfitLossCard({
       sub: `${formatPercentId(pct(report.totalOpex))} dari Net Sales`,
       value: formatSignedRupiah(report.totalOpex),
       tone: 'text-slate-900 dark:text-white',
-      box: 'bg-slate-50/90 dark:bg-[#0D1C34] border-slate-200/80 dark:border-[#1A3157]',
+      box: 'bg-slate-50/90 dark:bg-[#1D1712] border-slate-200/80 dark:border-[#312A25]',
     },
     {
       label: isLoss ? 'Net Loss (Rugi Bersih)' : 'Net Profit (Laba Bersih)',
