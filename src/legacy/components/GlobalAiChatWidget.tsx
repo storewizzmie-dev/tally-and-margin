@@ -249,6 +249,11 @@ export function GlobalAiChatWidget({
   selectedPnlMonth,
 }: GlobalAiChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener('wz-open-ai', open);
+    return () => window.removeEventListener('wz-open-ai', open);
+  }, []);
   const [isExpanded, setIsExpanded] = useState(false);
   const [providerChoice, setProviderChoice] = useState<AiProviderOption>(() => {
     try {

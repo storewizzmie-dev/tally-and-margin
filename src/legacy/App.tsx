@@ -265,7 +265,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<MenuTab>(() =>
     Object.keys(data).length > 0
-      ? 'harian'
+      ? 'beranda'
       : Object.keys(pnlData).length > 0
       ? 'labarugi'
       : 'pengaturan'
@@ -805,6 +805,12 @@ export default function App() {
     icon: React.ReactNode;
   }[] = [
     {
+      id: 'beranda',
+      label: 'Beranda',
+      mobileLabel: 'Home',
+      icon: <Home className="w-5 h-5 md:w-4 md:h-4" />,
+    },
+    {
       id: 'harian',
       label: 'Harian',
       mobileLabel: 'Harian',
@@ -839,6 +845,21 @@ export default function App() {
     setActiveBarDate('');
   };
 
+  useEffect(() => {
+    const order: MenuTab[] = ['beranda', 'harian', 'barang', 'labarugi', 'pengaturan'];
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= 5 && !e.metaKey && !e.ctrlKey) {
+        setActiveKeperluanPageId(null);
+        setActiveTab(order[n - 1]);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
       <LenisGsapProvider
       activeKey={`${activeTab}-${activeMonth}-${viewScope}-${selectedPnlMonth}-${activeKeperluanPageId ?? 'main'}`}
@@ -869,46 +890,99 @@ export default function App() {
         }}
       />
 
-      {/* Floating command bar */}
-      <header className="md:sticky md:top-4 z-30 px-3 sm:px-6 lg:px-10 pt-3 md:pt-0">
-        <div className="wz-navbar max-w-[1200px] mx-auto h-16 px-3 sm:px-4 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveKeperluanPageId(null);
-              setActiveTab('harian');
-            }}
-            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span className="wz-logo">W</span>
-            <span className="leading-tight">
-              <span className="wz-brand block">Stok<span className="wz-brand-accent">Opname</span></span>
-              <span className="wz-brand-sub hidden sm:block">Wizzmie Control Room</span>
+      {/* ===== Sidebar (desktop) ===== */}
+      <aside className="wz-sidebar hidden md:flex">
+        <div className="flex items-center gap-3 px-2">
+          <span className="wz-logo">W</span>
+          <span className="leading-tight">
+            <span className="wz-brand block">Stok<span className="wz-brand-accent">Opname</span></span>
+            <span className="wz-brand-sub block">Control Room</span>
+          </span>
+        </div>
+        <div className="wz-side-label">Navigasi</div>
+        <nav className="flex flex-col gap-1">
+          {navItems.map((item, idx) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveKeperluanPageId(null);
+                  setActiveTab(item.id);
+                }}
+                className={`wz-side-item ${isActive ? 'is-active' : ''}`}
+              >
+                <span className="wz-side-icon">{item.icon}</span>
+                <span className="flex-1 text-left">{item.label}</span>
+                <kbd className="wz-kbd">{idx + 1}</kbd>
+              </button>
+            );
+          })}
+        </nav>
+        <div className="wz-side-label">Sumber Data</div>
+        <div className="wz-data-card">
+          <div className="flex items-center justify-between">
+            <span>Stok Opname</span>
+            <span className={allMonths.length ? 'wz-dot-on' : 'wz-dot-off'} />
+          </div>
+          <div className="wz-data-num">{allMonths.length} <small>bulan</small></div>
+          <button type="button" className="wz-mini-btn" onClick={() => fileInputRef.current?.click()}>
+            <Upload className="w-3.5 h-3.5" /> Upload Excel
+          </button>
+        </div>
+        <div className="wz-data-card">
+          <div className="flex items-center justify-between">
+            <span>Laba Rugi</span>
+            <span className={pnlMonths.length ? 'wz-dot-on' : 'wz-dot-off'} />
+          </div>
+          <div className="wz-data-num">{pnlMonths.length} <small>periode</small></div>
+          <button type="button" className="wz-mini-btn" onClick={() => pnlFileInputRef.current?.click()}>
+            <Upload className="w-3.5 h-3.5" /> Upload Excel
+          </button>
+        </div>
+        <div className="mt-auto flex flex-col gap-2">
+          <button type="button" className="wz-ai-cta" onClick={() => window.dispatchEvent(new Event('wz-open-ai'))}>
+            <span className="wz-ai-orb" />
+            <span className="text-left leading-tight">
+              <b className="block">Tanya AI</b>
+              <small>Analisis stok & laba rugi</small>
             </span>
           </button>
-          <nav className="hidden md:flex items-center gap-1 wz-nav-track">
-            {navItems.map((item) => {
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveKeperluanPageId(null);
-                    setActiveTab(item.id);
-                  }}
-                  className={`wz-nav-item ${isActive ? 'is-active' : ''}`}
-                >
-                  <span className="wz-nav-icon">{item.icon}</span>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
+          <button type="button" className="wz-side-item" onClick={() => setIsDark((prev) => !prev)}>
+            <span className="wz-side-icon">{isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}</span>
+            <span>{isDark ? 'Mode Terang' : 'Mode Gelap'}</span>
+          </button>
+        </div>
+      </aside>
+
+      <div className="md:pl-[17.5rem]">
+      {/* ===== Command bar ===== */}
+      <header className="wz-topbar">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="md:hidden"><span className="wz-logo">W</span></span>
+          <div className="min-w-0">
+            <div className="wz-crumb">Wizzmie / {navItems.find((n) => n.id === activeTab)?.label}</div>
+            <h1 className="wz-page-title truncate">
+              {({ beranda: 'Ringkasan Outlet', harian: 'Opname Harian', barang: 'Cek per Barang', labarugi: 'Laba & Rugi', pengaturan: 'Data & Pengaturan' } as Record<string, string>)[activeTab]}
+            </h1>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="wz-chip hidden lg:inline-flex"><span className="wz-dot-on" /> Live · {new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+          <button type="button" className="wz-icon-btn" aria-label="Upload stok" onClick={() => fileInputRef.current?.click()}>
+            <Upload className="w-4 h-4" />
+          </button>
+          <button type="button" className="wz-icon-btn md:hidden" aria-label="Ganti tema" onClick={() => setIsDark((prev) => !prev)}>
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <button type="button" className="wizzmie-pink-pill hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm" onClick={() => window.dispatchEvent(new Event('wz-open-ai'))}>
+            <Lightbulb className="w-4 h-4" /> Tanya AI
+          </button>
         </div>
       </header>
 
-      <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-5 sm:py-7 space-y-5">
+      <main className="wz-main max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
         {status && (
           <div
             role="status"
@@ -4288,6 +4362,7 @@ export default function App() {
           />
         )}
       </main>
+      </div>
 
       {/* Pop-up Pemilihan Tanggal & Bulan setelah Upload Profit Loss Consolidation */}
       <PnlPeriodPickerModal
@@ -4305,7 +4380,7 @@ export default function App() {
 
       {/* Mobile floating dock */}
       <nav aria-label="Menu utama" className="md:hidden fixed bottom-3 left-3 right-3 z-30 wz-navbar">
-        <div className="grid grid-cols-4 h-16 p-1.5 gap-1">
+        <div className="grid grid-cols-5 h-16 p-1.5 gap-1">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
