@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Imported Wizzmie app lives in src/legacy (client-only, lazy-loaded from /) with @ts-nocheck; why: ported as-is from a looser tsconfig. AI goes through src/routes/api/ai.ts -> src/server/ai-core.ts (Lovable AI Gateway) keeping the original {reply} response shape.
