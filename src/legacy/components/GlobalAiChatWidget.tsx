@@ -497,7 +497,7 @@ export function GlobalAiChatWidget({
   return (
     <>
       {/* FLOATING CHAT LAUNCHER LOGO (KANAN BAWAH) */}
-      <div className="fixed right-4 sm:right-6 bottom-20 md:bottom-6 z-40 flex flex-col items-end">
+      <div className="wz-ai-fab fixed right-3 bottom-[6.5rem] z-40 flex flex-col items-end md:hidden">
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}

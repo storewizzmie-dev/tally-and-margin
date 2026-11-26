@@ -716,3 +716,17 @@ nav.wz-navbar { border-radius: 1.5rem; }
 .v2-tl-body b { color: var(--v2-fg); } .v2-tl-body .v2-t-neg b, .v2-tl-body .v2-t-pos b { color: inherit; }
 .v2-tl-val { font-weight: 800; }
 @media (max-width: 640px) { .v2-tl-item { grid-template-columns: 1fr auto; } .v2-tl-body { grid-column: 1 / -1; order: 3; } }
+
+/* Beranda attention cards */
+.v2-attn{display:grid;grid-template-columns:1fr;gap:.75rem;margin:1rem 0}
+@media(min-width:768px){.v2-attn{grid-template-columns:repeat(3,1fr)}}
+.v2-attn-card{display:flex;flex-direction:column;gap:.25rem;text-align:left;padding:1rem 1.1rem;border-radius:1.1rem;background:color-mix(in oklab,var(--card) 85%,transparent);border:1px solid var(--border);min-width:0;transition:transform .2s,border-color .2s}
+.v2-attn-card:hover{transform:translateY(-2px);border-color:var(--ember)}
+.v2-attn-card b{font-size:1.05rem;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2-attn-card small{opacity:.65;font-size:.75rem}
+.v2-attn-tag{font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+/* Mobile AI launcher: compact icon bubble above dock */
+@media(max-width:767px){
+ .wz-ai-fab button{padding:.7rem!important;gap:0!important}
+ .wz-ai-fab button > *:not(:first-child){display:none!important}
+}
