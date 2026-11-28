@@ -271,7 +271,7 @@ export function BerandaDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="beranda-detail-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs"
+      className="s3-modal fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs"
       onClick={onClose}
     >
       <div

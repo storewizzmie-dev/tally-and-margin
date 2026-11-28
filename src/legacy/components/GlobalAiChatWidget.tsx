@@ -502,7 +502,7 @@ export function GlobalAiChatWidget({
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Buka Chat Asisten AI"
-          className="group relative flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-slate-950 font-extrabold shadow-[0_10px_28px_-6px_rgba(149,199,71,0.65),0_4px_0_0_#B45309] hover:brightness-105 active:translate-y-0.5 transition-all cursor-pointer border-2 border-amber-200/90"
+          className="group relative flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-amber-400 text-slate-950 font-extrabold shadow-[0_10px_28px_-6px_rgba(149,199,71,0.65),0_4px_0_0_#B45309] hover:brightness-105 active:translate-y-0.5 transition-all cursor-pointer border-2 border-amber-200/90"
         >
           {/* Pulse Online Dot */}
           <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
@@ -547,7 +547,7 @@ export function GlobalAiChatWidget({
           <div className="px-4 py-3 bg-gradient-to-r from-[#16110D] via-[#231C17] to-[#2B241F] text-white border-b border-[#3B332E] shrink-0">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="relative w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-slate-950 flex items-center justify-center shadow-md shrink-0">
+                <div className="relative w-9 h-9 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-md shrink-0">
                   <Bot className="w-5 h-5 stroke-[2.2]" />
                   <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#16110D]" />
                 </div>

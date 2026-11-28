@@ -230,7 +230,7 @@ export function PnlPeriodPickerModal({
       aria-modal="true"
       aria-labelledby="pnl-period-modal-title"
       data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-xs"
+      className="s3-modal fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -524,7 +524,7 @@ export function PnlPeriodPickerModal({
                       }}
                       className={`relative h-10 rounded-xl flex flex-col items-center justify-center text-xs font-bold tabular-nums transition-all cursor-pointer ${
                         isStart && isEnd
-                          ? 'bg-gradient-to-r from-amber-400 to-cyan-400 text-slate-950 font-black shadow-md ring-2 ring-amber-300 z-10'
+                          ? 'bg-amber-400 text-slate-950 font-bold ring-1 ring-amber-300 z-10'
                           : isStart
                           ? 'bg-amber-400 text-slate-950 font-black shadow-md ring-2 ring-amber-300 z-10'
                           : isEnd

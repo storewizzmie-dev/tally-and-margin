@@ -245,7 +245,7 @@ export function InfoDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="info-dialog-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs"
+      className="s3-modal fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs"
       onClick={onClose}
     >
       <div

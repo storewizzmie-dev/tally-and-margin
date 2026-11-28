@@ -938,3 +938,19 @@ nav.wz-navbar { border-radius: 1.5rem; }
 .wz-ai-orb { box-shadow: none; }
 .wz-crumb { color: var(--s3-mute); }
 .s3-compare em.s3-bg-neg { background: var(--s3-neg); } .s3-compare em.s3-bg-pos { background: var(--s3-pos); }
+/* all legacy pop-ups: same calm sheet as the new ones */
+.s3-modal { background: oklch(0.08 0 0 / .62) !important; animation: s3-fade .25s both; }
+.s3-modal > div { background: var(--s3-card) !important; border: 1px solid var(--s3-line) !important; box-shadow: 0 -20px 60px -20px oklch(0 0 0 / .6) !important; }
+@media (max-width: 639px) {
+  .s3-modal { align-items: flex-end !important; padding: 0 !important; }
+  .s3-modal > div { width: 100% !important; max-width: none !important; max-height: 92vh !important; border-radius: 1.5rem 1.5rem 0 0 !important; animation: s3-up .38s cubic-bezier(.2,.8,.2,1) both; }
+  .s3-modal > div::before { content: ""; display: block; width: 2.5rem; height: 4px; border-radius: 9999px; background: var(--s3-line); margin: .6rem auto 0; flex-shrink: 0; }
+}
+@media (min-width: 640px) { .s3-modal > div { border-radius: 1.5rem !important; animation: s3-pop .3s cubic-bezier(.2,.8,.2,1) both; } }
+@keyframes s3-fade { from { opacity: 0; } }
+@keyframes s3-up { from { transform: translateY(100%); } }
+@keyframes s3-pop { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+/* flat buttons instead of shiny glowing pills */
+.wizzmie-pink-pill { background: var(--s3-acc) !important; color: oklch(0.15 0.01 60) !important; box-shadow: none !important; }
+.wizzmie-pink-pill::after { display: none; }
+.surface-3d:hover, .wizzmie-hero-card:hover { transform: none; border-color: var(--s3-line) !important; }
