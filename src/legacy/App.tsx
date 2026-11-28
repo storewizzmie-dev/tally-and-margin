@@ -2812,6 +2812,7 @@ export default function App() {
                 onSelectDay={(d) => setSelectedDay(d)}
                 onSelectMonth={(m) => handleSelectMonth(m)}
                 onOpenRangePicker={() => setIsRangePickerOpen(true)}
+                onOpenInfo={(k) => setActiveInfoKey(k)}
               />
             )}
           </div>
@@ -2840,6 +2841,7 @@ export default function App() {
                 onSelectDay={(d) => setSelectedDay(d)}
                 onSelectMonth={(m) => handleSelectMonth(m)}
                 onOpenRangePicker={() => setIsRangePickerOpen(true)}
+                onOpenInfo={(k) => setActiveInfoKey(k)}
                 selected={effectiveSelectedProduct}
                 onSelect={(n) => setSelectedProduct(n)}
               />

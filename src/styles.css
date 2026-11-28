@@ -928,3 +928,13 @@ nav.wz-navbar { border-radius: 1.5rem; }
 /* tone down the older v2 glow effects across other pages */
 .v2-hero-glow, .v2-kpi::after { display: none; }
 .v2-seg button.is-on { background: var(--s3-fg); color: var(--s3-bg); box-shadow: none; }
+/* calm shell overrides: no neon glow */
+.s3-tape-wrap { position: relative; top: auto; }
+.wz-nav-item.is-active, .wz-dock-item.is-active { background: var(--s3-fg); color: var(--s3-bg); box-shadow: none; }
+.wz-side-item.is-active { background: var(--s3-sunk); color: var(--s3-fg); }
+.wz-side-item.is-active::before { background: var(--s3-acc); box-shadow: none; }
+.wz-side-item.is-active .wz-side-icon { background: var(--s3-fg); color: var(--s3-bg); }
+.wz-logo { box-shadow: none !important; }
+.wz-ai-orb { box-shadow: none; }
+.wz-crumb { color: var(--s3-mute); }
+.s3-compare em.s3-bg-neg { background: var(--s3-neg); } .s3-compare em.s3-bg-pos { background: var(--s3-pos); }
